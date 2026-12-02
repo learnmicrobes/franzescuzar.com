@@ -165,7 +165,9 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .project .meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .status { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; border: 1px solid currentColor; }
 .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-.status.final { color: var(--violet); }
+.status.live { color: #e5484d; border-color: rgba(229, 72, 77, .45); background: rgba(229, 72, 77, .08); font-weight: 600; }
+.status.live::before { animation: onair 2s ease-in-out infinite; box-shadow: 0 0 0 0 rgba(229, 72, 77, .5); }
+@keyframes onair { 0% { box-shadow: 0 0 0 0 rgba(229, 72, 77, .55); } 70% { box-shadow: 0 0 0 6px rgba(229, 72, 77, 0); } 100% { box-shadow: 0 0 0 0 rgba(229, 72, 77, 0); } }
 .project h3 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.015em; }
 .project .tag { font-size: 1.08rem; color: var(--ink); font-weight: 500; }
 .project p.desc { color: var(--muted); }
@@ -185,6 +187,25 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .now-intro strong { color: var(--ink); font-weight: 600; }
 .now-sub { margin: 28px 0 0; }
 .now-list .k time { white-space: nowrap; }
+
+/* Learn Microbes usage */
+.usage { border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 14px; margin: 4px 0 18px; background: var(--bg); }
+.usage-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.usage-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
+.usage-stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.usage-stats dt { font-size: 0.78rem; color: var(--muted); }
+.usage-stats dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.6rem); font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.usage-chart { margin: 0; }
+.usage-plot { position: relative; padding-top: 22px; }
+.usage-bars { display: block; width: 100%; height: 84px; overflow: visible; }
+.usage-bars path { fill: var(--violet); opacity: .55; transition: opacity .15s; }
+.usage-bars g.peak path { opacity: 1; }
+.usage-bars g:hover path, .usage-bars g.on path { opacity: 1; }
+.usage-peak { position: absolute; top: 0; left: 76.8%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink); white-space: nowrap; }
+.usage-tip { position: absolute; top: 0; left: 0; transform: translateX(-50%); background: var(--ink); color: var(--bg); font-family: var(--font-mono); font-size: 0.68rem; padding: 3px 7px; border-radius: 4px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; }
+.usage-tip.show { opacity: 1; }
+.usage-chart figcaption { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
+.usage-cities { margin: 12px 0 0; font-size: 0.85rem; color: var(--muted); }
 
 /* About */
 .about-grid { display: block; }
@@ -345,23 +366,67 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
     <div class="wrap">
       <div class="sec-head">
         <h2>Things I've built</h2>
-        <p class="label">Results: 2 live</p>
       </div>
 
       <div class="projects">
         <article class="project">
           <div class="art photo-art">
-            <video class="demo" muted loop playsinline preload="none" poster="media/learnmicrobes-poster.jpg" width="960" height="720" aria-label="Screen recording of Learn Microbes: entering biochemical test results, getting an Escherichia coli identification, then answering a quiz question">
+            <video class="demo" muted loop playsinline preload="none" poster="media/learnmicrobes-poster.jpg" width="960" height="720" aria-label="Screen recording of Learn Microbes: identifying an organism from biochemical tests, working a clinical case study, opening a Visual Atlas bench card, and answering a review question">
               <source src="media/learnmicrobes.webm" type="video/webm">
               <source src="media/learnmicrobes.mp4" type="video/mp4">
             </video>
           </div>
           <div class="body">
-            <div class="meta"><span class="status final">Live</span><span class="mono">learnmicrobes.com</span></div>
+            <div class="meta"><span class="status live">Live</span><span class="mono">learnmicrobes.com</span></div>
             <h3>Learn Microbes</h3>
             <p class="tag">Microbiology you can see, click, and practice.</p>
             <p class="desc">I built Learn Microbes because a lot of microbiology is still taught as lists to memorize. It turns bench knowledge into visual, hands-on tools for students and working lab professionals.</p>
-            <p class="mono" style="color:var(--muted)">Nov 2026: about 1,300 visitors · ~120 regular users</p>
+            <div class="usage">
+              <p class="usage-label">Last 28 days · Nov 4 to Dec 1, 2026</p>
+              <dl class="usage-stats">
+                <div><dt>People</dt><dd>1,410</dd></div>
+                <div><dt>Interactions</dt><dd>10,121</dd></div>
+                <div><dt>Cities</dt><dd>566</dd></div>
+              </dl>
+              <figure class="usage-chart">
+                <div class="usage-plot">
+                  <span class="usage-peak">Peak · Nov 25 · 213</span>
+                  <svg class="usage-bars" viewBox="0 0 560 120" preserveAspectRatio="none" role="img" aria-label="Daily visitors to Learn Microbes from November 4 to December 1, 2026, rising from about 16 a day to 50 to 80 a day, with a peak of 213 on November 25">
+<g data-tip="Nov 4: 16 visitors (12 new)"><rect x="-2.0" y="0" width="20.1" height="120" fill="transparent"/><path d="M0.0,120 V114.6 Q0.0,111.6 3.0,111.6 H13.1 Q16.1,111.6 16.1,114.6 V120 Z"/></g>
+<g data-tip="Nov 5: 37 visitors (33 new)"><rect x="18.1" y="0" width="20.1" height="120" fill="transparent"/><path d="M20.1,120 V103.5 Q20.1,100.5 23.1,100.5 H33.3 Q36.3,100.5 36.3,103.5 V120 Z"/></g>
+<g data-tip="Nov 6: 14 visitors (12 new)"><rect x="38.3" y="0" width="20.1" height="120" fill="transparent"/><path d="M40.3,120 V115.6 Q40.3,112.6 43.3,112.6 H53.4 Q56.4,112.6 56.4,115.6 V120 Z"/></g>
+<g data-tip="Nov 7: 9 visitors (8 new)"><rect x="58.4" y="0" width="20.1" height="120" fill="transparent"/><path d="M60.4,120 V118.3 Q60.4,115.3 63.4,115.3 H73.6 Q76.6,115.3 76.6,118.3 V120 Z"/></g>
+<g data-tip="Nov 8: 19 visitors (18 new)"><rect x="78.6" y="0" width="20.1" height="120" fill="transparent"/><path d="M80.6,120 V113.0 Q80.6,110.0 83.6,110.0 H93.7 Q96.7,110.0 96.7,113.0 V120 Z"/></g>
+<g data-tip="Nov 9: 22 visitors (18 new)"><rect x="98.7" y="0" width="20.1" height="120" fill="transparent"/><path d="M100.7,120 V111.4 Q100.7,108.4 103.7,108.4 H113.9 Q116.9,108.4 116.9,111.4 V120 Z"/></g>
+<g data-tip="Nov 10: 38 visitors (32 new)"><rect x="118.9" y="0" width="20.1" height="120" fill="transparent"/><path d="M120.9,120 V103.0 Q120.9,100.0 123.9,100.0 H134.0 Q137.0,100.0 137.0,103.0 V120 Z"/></g>
+<g data-tip="Nov 11: 55 visitors (52 new)"><rect x="139.0" y="0" width="20.1" height="120" fill="transparent"/><path d="M141.0,120 V94.0 Q141.0,91.0 144.0,91.0 H154.1 Q157.1,91.0 157.1,94.0 V120 Z"/></g>
+<g data-tip="Nov 12: 27 visitors (25 new)"><rect x="159.1" y="0" width="20.1" height="120" fill="transparent"/><path d="M161.1,120 V108.8 Q161.1,105.8 164.1,105.8 H174.3 Q177.3,105.8 177.3,108.8 V120 Z"/></g>
+<g data-tip="Nov 13: 57 visitors (56 new)"><rect x="179.3" y="0" width="20.1" height="120" fill="transparent"/><path d="M181.3,120 V92.9 Q181.3,89.9 184.3,89.9 H194.4 Q197.4,89.9 197.4,92.9 V120 Z"/></g>
+<g data-tip="Nov 14: 46 visitors (39 new)"><rect x="199.4" y="0" width="20.1" height="120" fill="transparent"/><path d="M201.4,120 V98.7 Q201.4,95.7 204.4,95.7 H214.6 Q217.6,95.7 217.6,98.7 V120 Z"/></g>
+<g data-tip="Nov 15: 39 visitors (33 new)"><rect x="219.6" y="0" width="20.1" height="120" fill="transparent"/><path d="M221.6,120 V102.4 Q221.6,99.4 224.6,99.4 H234.7 Q237.7,99.4 237.7,102.4 V120 Z"/></g>
+<g data-tip="Nov 16: 51 visitors (47 new)"><rect x="239.7" y="0" width="20.1" height="120" fill="transparent"/><path d="M241.7,120 V96.1 Q241.7,93.1 244.7,93.1 H254.9 Q257.9,93.1 257.9,96.1 V120 Z"/></g>
+<g data-tip="Nov 17: 37 visitors (33 new)"><rect x="259.9" y="0" width="20.1" height="120" fill="transparent"/><path d="M261.9,120 V103.5 Q261.9,100.5 264.9,100.5 H275.0 Q278.0,100.5 278.0,103.5 V120 Z"/></g>
+<g data-tip="Nov 18: 50 visitors (44 new)"><rect x="280.0" y="0" width="20.1" height="120" fill="transparent"/><path d="M282.0,120 V96.6 Q282.0,93.6 285.0,93.6 H295.1 Q298.1,93.6 298.1,96.6 V120 Z"/></g>
+<g data-tip="Nov 19: 73 visitors (70 new)"><rect x="300.1" y="0" width="20.1" height="120" fill="transparent"/><path d="M302.1,120 V84.5 Q302.1,81.5 305.1,81.5 H315.3 Q318.3,81.5 318.3,84.5 V120 Z"/></g>
+<g data-tip="Nov 20: 77 visitors (75 new)"><rect x="320.3" y="0" width="20.1" height="120" fill="transparent"/><path d="M322.3,120 V82.4 Q322.3,79.4 325.3,79.4 H335.4 Q338.4,79.4 338.4,82.4 V120 Z"/></g>
+<g data-tip="Nov 21: 59 visitors (56 new)"><rect x="340.4" y="0" width="20.1" height="120" fill="transparent"/><path d="M342.4,120 V91.9 Q342.4,88.9 345.4,88.9 H355.6 Q358.6,88.9 358.6,91.9 V120 Z"/></g>
+<g data-tip="Nov 22: 81 visitors (77 new)"><rect x="360.6" y="0" width="20.1" height="120" fill="transparent"/><path d="M362.6,120 V80.3 Q362.6,77.3 365.6,77.3 H375.7 Q378.7,77.3 378.7,80.3 V120 Z"/></g>
+<g data-tip="Nov 23: 88 visitors (82 new)"><rect x="380.7" y="0" width="20.1" height="120" fill="transparent"/><path d="M382.7,120 V76.6 Q382.7,73.6 385.7,73.6 H395.9 Q398.9,73.6 398.9,76.6 V120 Z"/></g>
+<g data-tip="Nov 24: 59 visitors (57 new)"><rect x="400.9" y="0" width="20.1" height="120" fill="transparent"/><path d="M402.9,120 V91.9 Q402.9,88.9 405.9,88.9 H416.0 Q419.0,88.9 419.0,91.9 V120 Z"/></g>
+<g class="peak" data-tip="Nov 25: 213 visitors (194 new)"><rect x="421.0" y="0" width="20.1" height="120" fill="transparent"/><path d="M423.0,120 V10.7 Q423.0,7.7 426.0,7.7 H436.1 Q439.1,7.7 439.1,10.7 V120 Z"/></g>
+<g data-tip="Nov 26: 82 visitors (73 new)"><rect x="441.1" y="0" width="20.1" height="120" fill="transparent"/><path d="M443.1,120 V79.8 Q443.1,76.8 446.1,76.8 H456.3 Q459.3,76.8 459.3,79.8 V120 Z"/></g>
+<g data-tip="Nov 27: 58 visitors (52 new)"><rect x="461.3" y="0" width="20.1" height="120" fill="transparent"/><path d="M463.3,120 V92.4 Q463.3,89.4 466.3,89.4 H476.4 Q479.4,89.4 479.4,92.4 V120 Z"/></g>
+<g data-tip="Nov 28: 49 visitors (43 new)"><rect x="481.4" y="0" width="20.1" height="120" fill="transparent"/><path d="M483.4,120 V97.2 Q483.4,94.2 486.4,94.2 H496.6 Q499.6,94.2 499.6,97.2 V120 Z"/></g>
+<g data-tip="Nov 29: 55 visitors (53 new)"><rect x="501.6" y="0" width="20.1" height="120" fill="transparent"/><path d="M503.6,120 V94.0 Q503.6,91.0 506.6,91.0 H516.7 Q519.7,91.0 519.7,94.0 V120 Z"/></g>
+<g data-tip="Nov 30: 60 visitors (53 new)"><rect x="521.7" y="0" width="20.1" height="120" fill="transparent"/><path d="M523.7,120 V91.4 Q523.7,88.4 526.7,88.4 H536.9 Q539.9,88.4 539.9,91.4 V120 Z"/></g>
+<g data-tip="Dec 1: 51 visitors (48 new)"><rect x="541.9" y="0" width="20.1" height="120" fill="transparent"/><path d="M543.9,120 V96.1 Q543.9,93.1 546.9,93.1 H557.0 Q560.0,93.1 560.0,96.1 V120 Z"/></g>
+</svg>
+                  <span class="usage-tip" aria-hidden="true"></span>
+                </div>
+                <figcaption><span>Nov 4</span><span>Visitors per day</span><span>Dec 1</span></figcaption>
+              </figure>
+              <p class="usage-cities">Top cities: Singapore, The Dalles, New York, Ashburn, Houston, Manila</p>
+            </div>
             <ul class="fields">
               <li>Interactive learning tools</li>
               <li>Biochemical identification</li>
@@ -381,7 +446,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
             </video>
           </div>
           <div class="body">
-            <div class="meta"><span class="status final">Live</span><span class="mono">lsusimulator.com</span></div>
+            <div class="meta"><span class="status live">Live</span><span class="mono">lsusimulator.com</span></div>
             <h3>Campus Walk</h3>
             <p class="tag">Walk LSU's main campus in Baton Rouge from anywhere.</p>
             <p class="desc">A 3D virtual campus built from real map data. Make a character and explore the buildings, paths, and landmarks of Louisiana State University, from the quad to Death Valley, <span>whether you're a future student, an alum, or just curious.</span></p>
@@ -655,6 +720,30 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+  });
+})();
+</script>
+
+<script>
+(function () {
+  // Usage chart hover/tap tooltip
+  var plot = document.querySelector('.usage-plot'); if (!plot) return;
+  var tip = plot.querySelector('.usage-tip'), peak = plot.querySelector('.usage-peak');
+  plot.querySelectorAll('.usage-bars g').forEach(function (g) {
+    function on() {
+      plot.querySelectorAll('.usage-bars g.on').forEach(function (x) { x.classList.remove('on'); });
+      g.classList.add('on');
+      var r = g.getBoundingClientRect(), pr = plot.getBoundingClientRect();
+      tip.textContent = g.getAttribute('data-tip');
+      var x = r.left + r.width / 2 - pr.left, w = tip.offsetWidth;
+      tip.style.left = Math.max(w / 2, Math.min(pr.width - w / 2, x)) + 'px';
+      tip.classList.add('show'); peak.style.visibility = 'hidden';
+    }
+    g.addEventListener('pointerenter', on); g.addEventListener('click', on);
+  });
+  plot.addEventListener('pointerleave', function () {
+    tip.classList.remove('show'); peak.style.visibility = '';
+    plot.querySelectorAll('.usage-bars g.on').forEach(function (x) { x.classList.remove('on'); });
   });
 })();
 </script>
