@@ -156,7 +156,7 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 }
 .project .art { background: var(--violet-soft); display: grid; place-items: center; padding: 28px; min-height: 260px; }
 .project .art.photo-art { padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
-.project .art.photo-art img { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 8px; box-shadow: 0 8px 24px rgba(20, 10, 40, .18); }
+.project .art.photo-art img, .project .art.photo-art video { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; box-shadow: 0 8px 24px rgba(20, 10, 40, .18); background: var(--surface); }
 .project .art .cap { color: var(--muted); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; }
 .project .art svg { width: 100%; max-width: 280px; height: auto; display: block; }
 .project .body { padding: 30px 32px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
@@ -320,8 +320,11 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
       <div class="projects">
         <article class="project">
           <div class="art photo-art">
-            <img src="plate.jpg" alt="A gloved hand holding a Sabouraud dextrose agar plate with cream-colored Candida parapsilosis colonies streaked across it" width="828" height="800" loading="lazy">
-            <span class="cap"><i>C. parapsilosis</i> on Sabouraud agar</span>
+            <video class="demo" muted loop playsinline preload="none" poster="media/learnmicrobes-poster.jpg" width="960" height="720" aria-label="Screen recording of Learn Microbes: entering biochemical test results, getting an Escherichia coli identification, then answering a quiz question">
+              <source src="media/learnmicrobes.webm" type="video/webm">
+              <source src="media/learnmicrobes.mp4" type="video/mp4">
+            </video>
+            <span class="cap">Recorded on learnmicrobes.com: the ID tool, then a quiz question</span>
           </div>
           <div class="body">
             <div class="meta"><span class="status final">Live</span><span class="mono">learnmicrobes.com</span></div>
@@ -342,8 +345,11 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 
         <article class="project">
           <div class="art photo-art">
-            <img src="campus.jpg" alt="Campus Walk title screen: a 3D night view of Tiger Stadium and the LSU campus" width="820" height="800" loading="lazy">
-            <span class="cap">Campus Walk title screen, Tiger Stadium at night</span>
+            <video class="demo" muted loop playsinline preload="none" poster="media/campuswalk-poster.jpg" width="960" height="720" aria-label="Screen recording of Campus Walk: the camera flies over the 3D LSU campus, past Memorial Tower and Tiger Stadium">
+              <source src="media/campuswalk.webm" type="video/webm">
+              <source src="media/campuswalk.mp4" type="video/mp4">
+            </video>
+            <span class="cap">Recorded in Campus Walk: the title screen flyover</span>
           </div>
           <div class="body">
             <div class="meta"><span class="status final">Live</span><span class="mono">lsusimulator.com</span></div>
@@ -382,7 +388,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
         <div>
           <p class="label" style="margin-bottom:14px">Log</p>
           <ol class="now-list">
-            <li><span class="k"><time datetime="2026-12-02">Dec 2, 2026</time></span><span>Swapped the illustrated portrait for real photos, added an off-the-bench gallery, and cleaned up the site.</span></li>
+            <li><span class="k"><time datetime="2026-12-02">Dec 2, 2026</time></span><span>Swapped the illustrated portrait for real photos, added an off-the-bench gallery, short screen recordings of both projects, and cleaned up the site.</span></li>
             <li><span class="k"><time datetime="2026-12-01">Dec 1, 2026</time></span><span>franzescuzar.com went live.</span></li>
           </ol>
         </div>
@@ -465,6 +471,22 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 </script>
 <script>
 (function () {
+  // Project demo clips: load and play only while on screen. Reduced motion keeps the still poster.
+  var vids = document.querySelectorAll('video.demo');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!vids.length || still || !('IntersectionObserver' in window)) return;
+  var vio = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { if (v.preload !== 'auto') { v.preload = 'auto'; v.load(); } var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      else { v.pause(); }
+    });
+  }, { threshold: 0.25 });
+  vids.forEach(function (v) { vio.observe(v); });
+})();
+</script>
+<script>
+(function () {
   // Scroll reveal, only for things that start below the fold, so the first frame is complete.
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
@@ -490,7 +512,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
     el.classList.add('reveal-pending');
     io.observe(el);
   });
-  // Barcode scan width
+  // Barcode scan width (below)
   var bc = document.getElementById('barcode');
   if (bc) bc.style.setProperty('--scan-w', bc.scrollWidth + 'px');
 })();
