@@ -204,20 +204,19 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; margin: 0;
   scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
 .shots::-webkit-scrollbar { display: none; }
-.shots figure { flex: 0 0 calc((100% - 48px) / 3.4); margin: 0; display: grid; gap: 10px; align-content: start; scroll-snap-align: start; }
+.shots figure { flex: 0 0 calc((100% - 48px) / 3.4); margin: 0; display: grid; position: relative; align-content: start; scroll-snap-align: start; }
 .shot-open { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; overflow: hidden; width: 100%; }
 .shots img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--violet-soft);
   transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .3s; }
 .shot-open:hover img { transform: scale(1.03); }
-.shots figcaption { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; color: var(--muted); display: flex; gap: 10px; }
-.shots figcaption span { color: var(--violet); }
+.shots figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .bench-progress { height: 2px; background: var(--line); border-radius: 2px; margin-top: 18px; overflow: hidden; }
 .bench-progress i { display: block; height: 100%; width: 0; background: var(--violet); border-radius: 2px; transition: width .3s ease, margin-left .3s ease; }
 
 /* Photo viewer */
 .viewer { border: 0; padding: 0; margin: 0; max-width: none; max-height: none; width: 100vw; height: 100dvh; background: #0c0a10; color: #ece9f2; }
 .viewer::backdrop { background: rgba(12, 10, 16, .94); }
-.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: vfade .25s ease; }
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); padding-bottom: 24px; animation: vfade .25s ease; }
 @keyframes vfade { from { opacity: 0; } }
 .viewer-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; color: #a39dae; }
 .viewer-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 0 16px; min-height: 0; }
@@ -225,7 +224,6 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .viewer figure { margin: 0; height: 100%; min-height: 0; display: grid; place-items: center; }
 .viewer .nav-btn { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); color: #ece9f2; width: 46px; height: 46px; }
 .viewer .nav-btn:hover:not(:disabled) { border-color: #b9a2ff; color: #b9a2ff; }
-.viewer-cap { text-align: center; padding: 16px 20px 24px; font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.04em; color: #ece9f2; }
 .also { margin-top: 18px; color: var(--muted); font-size: 0.98rem; }
 .also strong { color: var(--ink); font-weight: 600; }
 
@@ -489,7 +487,6 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
     <figure><img alt=""></figure>
     <button class="nav-btn" type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
-  <p class="viewer-cap"></p>
 </dialog>
 
 <footer>
@@ -597,10 +594,9 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 
   figs.forEach(function (f, i) {
     var img = f.querySelector('img'), cap = f.querySelector('figcaption');
-    cap.insertAdjacentHTML('afterbegin', '<span>' + pad(i) + '</span>');
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'shot-open';
-    b.setAttribute('aria-label', 'View larger: ' + cap.textContent.replace(/^\d+/, ''));
+    b.setAttribute('aria-label', 'View larger: ' + cap.textContent);
     img.parentNode.insertBefore(b, img); b.appendChild(img);
     b.addEventListener('click', function () { open(i); });
   });
@@ -631,13 +627,12 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   // Viewer
   var dlg = document.querySelector('.viewer');
   if (!dlg || !dlg.showModal) return;
-  var vImg = dlg.querySelector('img'), vCap = dlg.querySelector('.viewer-cap'), vCount = dlg.querySelector('.viewer-count'), cur = 0;
+  var vImg = dlg.querySelector('img'), vCount = dlg.querySelector('.viewer-count'), cur = 0;
   function show(i) {
     cur = (i + n) % n;
     var src = figs[cur].querySelector('img');
     var big = (src.getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0] || src.src;
     vImg.src = big; vImg.alt = src.alt;
-    vCap.textContent = figs[cur].querySelector('figcaption').textContent.replace(/^\d+/, '');
     vCount.textContent = pad(cur) + ' / ' + pad(n - 1);
     var pre = new Image(); pre.src = (figs[(cur + 1) % n].querySelector('img').getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0];
   }
