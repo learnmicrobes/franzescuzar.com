@@ -21,6 +21,11 @@
 <meta name="theme-color" content="#131118" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+// Always open at the top, like a normal page. Drop any #section left in the URL.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -268,8 +273,8 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
     <a class="mark" href="/" aria-label="Franz Escuzar, home"><span class="mono-box">FE</span> Franz Escuzar</a>
     <nav class="links" aria-label="Main">
       <a href="#work">Work</a>
-      <a href="#now">Now</a>
       <a href="#about">About</a>
+      <a href="#now">Now</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -363,32 +368,6 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
     </div>
   </section>
 
-  <section id="now">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Now</h2>
-        <p class="label">Updated <time datetime="2026-12-02">Dec 2, 2026</time></p>
-      </div>
-      <div class="now-grid">
-        <div>
-          <p class="now-intro">What has my attention right now, and a dated log of what changed. <strong>Check here to see what's next.</strong></p>
-          <ul class="now-list now-sub" aria-label="Currently">
-            <li><span class="k">Growing</span><span>Learn Microbes. Around 120 people use it regularly, and my focus is getting it in front of more students and lab professionals.</span></li>
-            <li><span class="k">Learning</span><span>Better ways to build interactive tools for the web.</span></li>
-            <li><span class="k">Off the clock</span><span>Riding, when the weather allows.</span></li>
-          </ul>
-        </div>
-        <div>
-          <p class="label" style="margin-bottom:14px">Log</p>
-          <ol class="now-list">
-            <li><span class="k"><time datetime="2026-12-02">Dec 2, 2026</time></span><span>Swapped the illustrated portrait for real photos, added an off-the-bench gallery, short screen recordings of both projects, and cleaned up the site.</span></li>
-            <li><span class="k"><time datetime="2026-12-01">Dec 1, 2026</time></span><span>franzescuzar.com went live.</span></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="about">
     <div class="wrap">
       <div class="sec-head">
@@ -416,6 +395,32 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
           <figure><img src="img/lab-640.webp" srcset="img/lab-640.webp 640w, img/lab-960.webp 960w" sizes="(max-width: 820px) 62vw, 240px" alt="Franz in a blue lab coat sitting next to an Abbott Architect analyzer" width="640" height="800" loading="lazy"><figcaption>At the analyzer</figcaption></figure>
         </div>
         <p class="also">And when I'm not riding or training: <strong>guitar</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="now">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Now</h2>
+        <p class="label">Updated <time datetime="2026-12-02">Dec 2, 2026</time></p>
+      </div>
+      <div class="now-grid">
+        <div>
+          <p class="now-intro">What has my attention right now, and a dated log of what changed. <strong>Check here to see what's next.</strong></p>
+          <ul class="now-list now-sub" aria-label="Currently">
+            <li><span class="k">Growing</span><span>Learn Microbes. Around 120 people use it regularly, and my focus is getting it in front of more students and lab professionals.</span></li>
+            <li><span class="k">Learning</span><span>Better ways to build interactive tools for the web.</span></li>
+            <li><span class="k">Off the clock</span><span>Riding, when the weather allows.</span></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label" style="margin-bottom:14px">Log</p>
+          <ol class="now-list">
+            <li><span class="k"><time datetime="2026-12-02">Dec 2, 2026</time></span><span>Swapped the illustrated portrait for real photos, added an off-the-bench gallery, short screen recordings of both projects, and cleaned up the site.</span></li>
+            <li><span class="k"><time datetime="2026-12-01">Dec 1, 2026</time></span><span>franzescuzar.com went live.</span></li>
+          </ol>
+        </div>
       </div>
     </div>
   </section>
@@ -508,6 +513,23 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   // Barcode scan width (below)
   var bc = document.getElementById('barcode');
   if (bc) bc.style.setProperty('--scan-w', bc.scrollWidth + 'px');
+})();
+</script>
+
+<script>
+(function () {
+  // In-page links scroll to the section without adding #section to the address,
+  // so a reload or reopened tab starts at the top again.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var id = a.getAttribute('href').slice(1);
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (a.classList.contains('skip')) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
+  });
 })();
 </script>
 
