@@ -188,24 +188,19 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .now-sub { margin: 28px 0 0; }
 .now-list .k time { white-space: nowrap; }
 
-/* Learn Microbes usage */
-.usage { border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 14px; margin: 4px 0 18px; background: var(--bg); }
-.usage-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
-.usage-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
-.usage-stats div { display: flex; flex-direction: column-reverse; gap: 2px; }
-.usage-stats dt { font-size: 0.78rem; color: var(--muted); }
-.usage-stats dd { margin: 0; font-family: var(--font-display); font-size: clamp(1.3rem, 2.4vw, 1.6rem); font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.usage-chart { margin: 0; }
-.usage-plot { position: relative; padding-top: 22px; }
-.usage-bars { display: block; width: 100%; height: 84px; overflow: visible; }
-.usage-bars path { fill: var(--violet); opacity: .55; transition: opacity .15s; }
-.usage-bars g.peak path { opacity: 1; }
-.usage-bars g:hover path, .usage-bars g.on path { opacity: 1; }
-.usage-peak { position: absolute; top: 0; left: 76.8%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink); white-space: nowrap; }
-.usage-tip { position: absolute; top: 0; left: 0; transform: translateX(-50%); background: var(--ink); color: var(--bg); font-family: var(--font-mono); font-size: 0.68rem; padding: 3px 7px; border-radius: 4px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; }
-.usage-tip.show { opacity: 1; }
-.usage-chart figcaption { display: flex; justify-content: space-between; margin-top: 6px; font-family: var(--font-mono); font-size: 0.66rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; }
-.usage-cities { margin: 12px 0 0; font-size: 0.85rem; color: var(--muted); }
+/* Numbers strip */
+.numbers { margin-top: 40px; padding-top: 28px; border-top: 1px dashed var(--line); }
+.numbers .label { margin: 0 0 16px; }
+.numbers dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.numbers dl div { display: flex; flex-direction: column; gap: 4px; }
+.numbers dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -0.03em; line-height: 1; color: var(--violet); font-variant-numeric: tabular-nums; }
+.numbers dt { color: var(--muted); font-size: 0.95rem; }
+.numbers-cities { margin: 16px 0 0; color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 480px) { .numbers dl { gap: 10px; } .numbers dt { font-size: 0.82rem; } }
+.fdl { width: 1.3em; height: 1.3em; fill: var(--violet); vertical-align: -0.25em; margin-right: 8px; }
+.made { display: inline-flex; align-items: center; }
+.made .fdl { animation: fdl-sway 6s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes fdl-sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
 
 /* About */
 .about-grid { display: block; }
@@ -381,52 +376,6 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
             <h3>Learn Microbes</h3>
             <p class="tag">Microbiology you can see, click, and practice.</p>
             <p class="desc">I built Learn Microbes because a lot of microbiology is still taught as lists to memorize. It turns bench knowledge into visual, hands-on tools for students and working lab professionals.</p>
-            <div class="usage">
-              <p class="usage-label">Last 28 days · Nov 4 to Dec 1, 2026</p>
-              <dl class="usage-stats">
-                <div><dt>People</dt><dd>1,410</dd></div>
-                <div><dt>Interactions</dt><dd>10,121</dd></div>
-                <div><dt>Cities</dt><dd>566</dd></div>
-              </dl>
-              <figure class="usage-chart">
-                <div class="usage-plot">
-                  <span class="usage-peak">Peak · Nov 25 · 213</span>
-                  <svg class="usage-bars" viewBox="0 0 560 120" preserveAspectRatio="none" role="img" aria-label="Daily visitors to Learn Microbes from November 4 to December 1, 2026, rising from about 16 a day to 50 to 80 a day, with a peak of 213 on November 25">
-<g data-tip="Nov 4: 16 visitors (12 new)"><rect x="-2.0" y="0" width="20.1" height="120" fill="transparent"/><path d="M0.0,120 V114.6 Q0.0,111.6 3.0,111.6 H13.1 Q16.1,111.6 16.1,114.6 V120 Z"/></g>
-<g data-tip="Nov 5: 37 visitors (33 new)"><rect x="18.1" y="0" width="20.1" height="120" fill="transparent"/><path d="M20.1,120 V103.5 Q20.1,100.5 23.1,100.5 H33.3 Q36.3,100.5 36.3,103.5 V120 Z"/></g>
-<g data-tip="Nov 6: 14 visitors (12 new)"><rect x="38.3" y="0" width="20.1" height="120" fill="transparent"/><path d="M40.3,120 V115.6 Q40.3,112.6 43.3,112.6 H53.4 Q56.4,112.6 56.4,115.6 V120 Z"/></g>
-<g data-tip="Nov 7: 9 visitors (8 new)"><rect x="58.4" y="0" width="20.1" height="120" fill="transparent"/><path d="M60.4,120 V118.3 Q60.4,115.3 63.4,115.3 H73.6 Q76.6,115.3 76.6,118.3 V120 Z"/></g>
-<g data-tip="Nov 8: 19 visitors (18 new)"><rect x="78.6" y="0" width="20.1" height="120" fill="transparent"/><path d="M80.6,120 V113.0 Q80.6,110.0 83.6,110.0 H93.7 Q96.7,110.0 96.7,113.0 V120 Z"/></g>
-<g data-tip="Nov 9: 22 visitors (18 new)"><rect x="98.7" y="0" width="20.1" height="120" fill="transparent"/><path d="M100.7,120 V111.4 Q100.7,108.4 103.7,108.4 H113.9 Q116.9,108.4 116.9,111.4 V120 Z"/></g>
-<g data-tip="Nov 10: 38 visitors (32 new)"><rect x="118.9" y="0" width="20.1" height="120" fill="transparent"/><path d="M120.9,120 V103.0 Q120.9,100.0 123.9,100.0 H134.0 Q137.0,100.0 137.0,103.0 V120 Z"/></g>
-<g data-tip="Nov 11: 55 visitors (52 new)"><rect x="139.0" y="0" width="20.1" height="120" fill="transparent"/><path d="M141.0,120 V94.0 Q141.0,91.0 144.0,91.0 H154.1 Q157.1,91.0 157.1,94.0 V120 Z"/></g>
-<g data-tip="Nov 12: 27 visitors (25 new)"><rect x="159.1" y="0" width="20.1" height="120" fill="transparent"/><path d="M161.1,120 V108.8 Q161.1,105.8 164.1,105.8 H174.3 Q177.3,105.8 177.3,108.8 V120 Z"/></g>
-<g data-tip="Nov 13: 57 visitors (56 new)"><rect x="179.3" y="0" width="20.1" height="120" fill="transparent"/><path d="M181.3,120 V92.9 Q181.3,89.9 184.3,89.9 H194.4 Q197.4,89.9 197.4,92.9 V120 Z"/></g>
-<g data-tip="Nov 14: 46 visitors (39 new)"><rect x="199.4" y="0" width="20.1" height="120" fill="transparent"/><path d="M201.4,120 V98.7 Q201.4,95.7 204.4,95.7 H214.6 Q217.6,95.7 217.6,98.7 V120 Z"/></g>
-<g data-tip="Nov 15: 39 visitors (33 new)"><rect x="219.6" y="0" width="20.1" height="120" fill="transparent"/><path d="M221.6,120 V102.4 Q221.6,99.4 224.6,99.4 H234.7 Q237.7,99.4 237.7,102.4 V120 Z"/></g>
-<g data-tip="Nov 16: 51 visitors (47 new)"><rect x="239.7" y="0" width="20.1" height="120" fill="transparent"/><path d="M241.7,120 V96.1 Q241.7,93.1 244.7,93.1 H254.9 Q257.9,93.1 257.9,96.1 V120 Z"/></g>
-<g data-tip="Nov 17: 37 visitors (33 new)"><rect x="259.9" y="0" width="20.1" height="120" fill="transparent"/><path d="M261.9,120 V103.5 Q261.9,100.5 264.9,100.5 H275.0 Q278.0,100.5 278.0,103.5 V120 Z"/></g>
-<g data-tip="Nov 18: 50 visitors (44 new)"><rect x="280.0" y="0" width="20.1" height="120" fill="transparent"/><path d="M282.0,120 V96.6 Q282.0,93.6 285.0,93.6 H295.1 Q298.1,93.6 298.1,96.6 V120 Z"/></g>
-<g data-tip="Nov 19: 73 visitors (70 new)"><rect x="300.1" y="0" width="20.1" height="120" fill="transparent"/><path d="M302.1,120 V84.5 Q302.1,81.5 305.1,81.5 H315.3 Q318.3,81.5 318.3,84.5 V120 Z"/></g>
-<g data-tip="Nov 20: 77 visitors (75 new)"><rect x="320.3" y="0" width="20.1" height="120" fill="transparent"/><path d="M322.3,120 V82.4 Q322.3,79.4 325.3,79.4 H335.4 Q338.4,79.4 338.4,82.4 V120 Z"/></g>
-<g data-tip="Nov 21: 59 visitors (56 new)"><rect x="340.4" y="0" width="20.1" height="120" fill="transparent"/><path d="M342.4,120 V91.9 Q342.4,88.9 345.4,88.9 H355.6 Q358.6,88.9 358.6,91.9 V120 Z"/></g>
-<g data-tip="Nov 22: 81 visitors (77 new)"><rect x="360.6" y="0" width="20.1" height="120" fill="transparent"/><path d="M362.6,120 V80.3 Q362.6,77.3 365.6,77.3 H375.7 Q378.7,77.3 378.7,80.3 V120 Z"/></g>
-<g data-tip="Nov 23: 88 visitors (82 new)"><rect x="380.7" y="0" width="20.1" height="120" fill="transparent"/><path d="M382.7,120 V76.6 Q382.7,73.6 385.7,73.6 H395.9 Q398.9,73.6 398.9,76.6 V120 Z"/></g>
-<g data-tip="Nov 24: 59 visitors (57 new)"><rect x="400.9" y="0" width="20.1" height="120" fill="transparent"/><path d="M402.9,120 V91.9 Q402.9,88.9 405.9,88.9 H416.0 Q419.0,88.9 419.0,91.9 V120 Z"/></g>
-<g class="peak" data-tip="Nov 25: 213 visitors (194 new)"><rect x="421.0" y="0" width="20.1" height="120" fill="transparent"/><path d="M423.0,120 V10.7 Q423.0,7.7 426.0,7.7 H436.1 Q439.1,7.7 439.1,10.7 V120 Z"/></g>
-<g data-tip="Nov 26: 82 visitors (73 new)"><rect x="441.1" y="0" width="20.1" height="120" fill="transparent"/><path d="M443.1,120 V79.8 Q443.1,76.8 446.1,76.8 H456.3 Q459.3,76.8 459.3,79.8 V120 Z"/></g>
-<g data-tip="Nov 27: 58 visitors (52 new)"><rect x="461.3" y="0" width="20.1" height="120" fill="transparent"/><path d="M463.3,120 V92.4 Q463.3,89.4 466.3,89.4 H476.4 Q479.4,89.4 479.4,92.4 V120 Z"/></g>
-<g data-tip="Nov 28: 49 visitors (43 new)"><rect x="481.4" y="0" width="20.1" height="120" fill="transparent"/><path d="M483.4,120 V97.2 Q483.4,94.2 486.4,94.2 H496.6 Q499.6,94.2 499.6,97.2 V120 Z"/></g>
-<g data-tip="Nov 29: 55 visitors (53 new)"><rect x="501.6" y="0" width="20.1" height="120" fill="transparent"/><path d="M503.6,120 V94.0 Q503.6,91.0 506.6,91.0 H516.7 Q519.7,91.0 519.7,94.0 V120 Z"/></g>
-<g data-tip="Nov 30: 60 visitors (53 new)"><rect x="521.7" y="0" width="20.1" height="120" fill="transparent"/><path d="M523.7,120 V91.4 Q523.7,88.4 526.7,88.4 H536.9 Q539.9,88.4 539.9,91.4 V120 Z"/></g>
-<g data-tip="Dec 1: 51 visitors (48 new)"><rect x="541.9" y="0" width="20.1" height="120" fill="transparent"/><path d="M543.9,120 V96.1 Q543.9,93.1 546.9,93.1 H557.0 Q560.0,93.1 560.0,96.1 V120 Z"/></g>
-</svg>
-                  <span class="usage-tip" aria-hidden="true"></span>
-                </div>
-                <figcaption><span>Nov 4</span><span>Visitors per day</span><span>Dec 1</span></figcaption>
-              </figure>
-              <p class="usage-cities">Top cities: Singapore, The Dalles, New York, Ashburn, Houston, Manila</p>
-            </div>
             <ul class="fields">
               <li>Interactive learning tools</li>
               <li>Biochemical identification</li>
@@ -461,6 +410,15 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
           </div>
         </article>
       </div>
+      <div class="numbers">
+        <p class="label">Learn Microbes · last 28 days · Nov 4 to Dec 1, 2026</p>
+        <dl>
+          <div><dd data-count="1410">1,410</dd><dt>people used it</dt></div>
+          <div><dd data-count="10121">10,121</dd><dt>interactions</dt></div>
+          <div><dd data-count="566">566</dd><dt>cities</dt></div>
+        </dl>
+        <p class="numbers-cities">Top cities: Singapore, The Dalles, New York, Ashburn, Houston, Manila</p>
+      </div>
     </div>
   </section>
 
@@ -489,13 +447,13 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
         </div>
         <div class="shots" role="region" aria-labelledby="bench-label" tabindex="0">
           <figure><img src="img/f900r-600.webp" srcset="img/f900r-600.webp 600w, img/f900r-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz sitting on a black BMW F900R" width="600" height="750" loading="lazy"><figcaption>BMW F900R</figcaption></figure>
-          <figure><img src="img/bike-600.webp" srcset="img/bike-600.webp 600w, img/bike-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz sitting on a red and white Yamaha XSR900 in front of a wooden fence" width="600" height="750" loading="lazy"><figcaption>Yamaha XSR900</figcaption></figure>
-          <figure><img src="img/track-600.webp" srcset="img/track-600.webp 600w, img/track-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz leaning a white Kawasaki Ninja into a corner on a wet race track" width="600" height="750" loading="lazy"><figcaption>Track day, in the rain</figcaption></figure>
-          <figure><img src="img/paddock-600.webp" srcset="img/paddock-600.webp 600w, img/paddock-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz in a leather riding jacket checking a white Kawasaki Ninja 500 in the paddock" width="600" height="750" loading="lazy"><figcaption>Ninja 500 in the paddock</figcaption></figure>
-          <figure><img src="img/levee-600.webp" srcset="img/levee-600.webp 600w, img/levee-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz in a cycling helmet crouched on a grassy levee beside a road bike and a paved bike path" width="600" height="750" loading="lazy"><figcaption>Levee ride</figcaption></figure>
-          <figure><img src="img/mtb-600.webp" srcset="img/mtb-600.webp 600w, img/mtb-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz riding a mountain bike up a tree-lined road" width="600" height="750" loading="lazy"><figcaption>Climbing on the mountain bike</figcaption></figure>
           <figure><img src="img/boxing-600.webp" srcset="img/boxing-600.webp 600w, img/boxing-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz throwing a punch at a heavy bag in a garage" width="600" height="750" loading="lazy"><figcaption>Heavy bag</figcaption></figure>
+          <figure><img src="img/levee-600.webp" srcset="img/levee-600.webp 600w, img/levee-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz in a cycling helmet crouched on a grassy levee beside a road bike and a paved bike path" width="600" height="750" loading="lazy"><figcaption>Levee ride</figcaption></figure>
+          <figure><img src="img/track-600.webp" srcset="img/track-600.webp 600w, img/track-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz leaning a white Kawasaki Ninja into a corner on a wet race track" width="600" height="750" loading="lazy"><figcaption>Track day, in the rain</figcaption></figure>
           <figure><img src="img/lab-640.webp" srcset="img/lab-640.webp 640w, img/lab-960.webp 960w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz in a blue lab coat sitting next to an Abbott Architect analyzer" width="640" height="800" loading="lazy"><figcaption>At the analyzer</figcaption></figure>
+          <figure><img src="img/bike-600.webp" srcset="img/bike-600.webp 600w, img/bike-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz sitting on a red and white Yamaha XSR900 in front of a wooden fence" width="600" height="750" loading="lazy"><figcaption>Yamaha XSR900</figcaption></figure>
+          <figure><img src="img/mtb-600.webp" srcset="img/mtb-600.webp 600w, img/mtb-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz riding a mountain bike up a tree-lined road" width="600" height="750" loading="lazy"><figcaption>Climbing on the mountain bike</figcaption></figure>
+          <figure><img src="img/paddock-600.webp" srcset="img/paddock-600.webp 600w, img/paddock-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz in a leather riding jacket checking a white Kawasaki Ninja 500 in the paddock" width="600" height="750" loading="lazy"><figcaption>Ninja 500 in the paddock</figcaption></figure>
         </div>
         <div class="bench-progress" aria-hidden="true"><i></i></div>
         <p class="also">And when I'm not riding or training: <strong>guitar</strong>.</p>
@@ -557,7 +515,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 <footer>
   <div class="wrap">
     <span class="foot-left"><span>© 2026 Franz Escuzar</span><span class="socials"><a href="https://www.instagram.com/franzescuzar" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><a href="https://www.facebook.com/franzescuzar" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9a23 23 0 00-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22h3.4z"/></svg></a><a href="https://x.com/franzescu" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></span></span>
-    <span>Built in New Orleans, between shifts.</span>
+    <span class="made"><svg class="fdl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8c-1.9 2.2-2.6 4.6-2.1 7 .3 1.5 1.1 2.6 2.1 3.4 1-.8 1.8-1.9 2.1-3.4.5-2.4-.2-4.8-2.1-7Z"/><path d="M10.9 12.6c-.6-1.9-2.2-3.4-4.2-3.6-1.7-.1-3 1.1-2.9 2.6.1 1.2 1.1 2 2.2 1.8.9-.1 1.4-.9 1.2-1.6.8.2 1.5 1 1.8 1.9l1.9-1.1Z"/><path d="M13.1 12.6c.6-1.9 2.2-3.4 4.2-3.6 1.7-.1 3 1.1 2.9 2.6-.1 1.2-1.1 2-2.2 1.8-.9-.1-1.4-.9-1.2-1.6-.8.2-1.5 1-1.8 1.9l-1.9-1.1Z"/><rect x="6.6" y="12.9" width="10.8" height="1.9" rx=".95"/><path d="M11 15.4h2l.3 3.4c.4 1.2 1.3 1.8 2.3 1.7-.8 1-2.4 1.3-3.6.4-1.2.9-2.8.6-3.6-.4 1 .1 1.9-.5 2.3-1.7l.3-3.4Z"/></svg>Built in New Orleans, between shifts.</span>
   </div>
 </footer>
 
@@ -724,27 +682,21 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 })();
 </script>
 
+
 <script>
 (function () {
-  // Usage chart hover/tap tooltip
-  var plot = document.querySelector('.usage-plot'); if (!plot) return;
-  var tip = plot.querySelector('.usage-tip'), peak = plot.querySelector('.usage-peak');
-  plot.querySelectorAll('.usage-bars g').forEach(function (g) {
-    function on() {
-      plot.querySelectorAll('.usage-bars g.on').forEach(function (x) { x.classList.remove('on'); });
-      g.classList.add('on');
-      var r = g.getBoundingClientRect(), pr = plot.getBoundingClientRect();
-      tip.textContent = g.getAttribute('data-tip');
-      var x = r.left + r.width / 2 - pr.left, w = tip.offsetWidth;
-      tip.style.left = Math.max(w / 2, Math.min(pr.width - w / 2, x)) + 'px';
-      tip.classList.add('show'); peak.style.visibility = 'hidden';
-    }
-    g.addEventListener('pointerenter', on); g.addEventListener('click', on);
-  });
-  plot.addEventListener('pointerleave', function () {
-    tip.classList.remove('show'); peak.style.visibility = '';
-    plot.querySelectorAll('.usage-bars g.on').forEach(function (x) { x.classList.remove('on'); });
-  });
+  // Count the Learn Microbes numbers up once when they scroll into view.
+  var els = document.querySelectorAll('.numbers [data-count]');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!els.length || still || !('IntersectionObserver' in window)) return;
+  function run(el) {
+    var end = +el.dataset.count, t0 = null, dur = 1600;
+    function f(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(end * e).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }); }, { threshold: 0.6 });
+  els.forEach(function (el) { el.textContent = '0'; io.observe(el); });
 })();
 </script>
 
