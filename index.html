@@ -83,7 +83,7 @@ if (location.hash) history.replaceState(null, '', location.pathname + location.s
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html, .shots { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
 body {
   background: var(--bg); color: var(--ink);
   font-family: var(--font-body); font-size: 17px; line-height: 1.6;
@@ -191,10 +191,41 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .story { display: grid; gap: 18px; align-content: start; font-size: 1.08rem; max-width: 36em; }
 .story p:first-child { font-size: 1.3rem; font-family: var(--font-display); font-weight: 600; line-height: 1.35; }
 .bench-strip { margin-top: 48px; }
-.shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; }
-.shots figure { margin: 0; display: grid; gap: 8px; align-content: start; }
-.shots img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--violet-soft); }
-.shots figcaption { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--muted); }
+.bench-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.bench-head .label { margin: 0; }
+.bench-ctrl { display: flex; align-items: center; gap: 10px; }
+.bench-count { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--muted); min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.bench-count b { color: var(--ink); font-weight: 500; }
+.nav-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer; transition: border-color .2s, color .2s, opacity .2s; }
+.nav-btn:hover:not(:disabled) { border-color: var(--violet); color: var(--violet); }
+.nav-btn:disabled { opacity: .35; cursor: default; }
+.nav-btn svg { width: 18px; height: 18px; }
+.shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; margin: 0;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.shots::-webkit-scrollbar { display: none; }
+.shots figure { flex: 0 0 calc((100% - 48px) / 3.4); margin: 0; display: grid; gap: 10px; align-content: start; scroll-snap-align: start; }
+.shot-open { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; overflow: hidden; width: 100%; }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--violet-soft);
+  transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .3s; }
+.shot-open:hover img { transform: scale(1.03); }
+.shots figcaption { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; color: var(--muted); display: flex; gap: 10px; }
+.shots figcaption span { color: var(--violet); }
+.bench-progress { height: 2px; background: var(--line); border-radius: 2px; margin-top: 18px; overflow: hidden; }
+.bench-progress i { display: block; height: 100%; width: 0; background: var(--violet); border-radius: 2px; transition: width .3s ease, margin-left .3s ease; }
+
+/* Photo viewer */
+.viewer { border: 0; padding: 0; margin: 0; max-width: none; max-height: none; width: 100vw; height: 100dvh; background: #0c0a10; color: #ece9f2; }
+.viewer::backdrop { background: rgba(12, 10, 16, .94); }
+.viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: vfade .25s ease; }
+@keyframes vfade { from { opacity: 0; } }
+.viewer-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; color: #a39dae; }
+.viewer-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 0 16px; min-height: 0; }
+.viewer-stage img { justify-self: center; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 8px; min-height: 0; }
+.viewer figure { margin: 0; height: 100%; min-height: 0; display: grid; place-items: center; }
+.viewer .nav-btn { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); color: #ece9f2; width: 46px; height: 46px; }
+.viewer .nav-btn:hover:not(:disabled) { border-color: #b9a2ff; color: #b9a2ff; }
+.viewer-cap { text-align: center; padding: 16px 20px 24px; font-family: var(--font-mono); font-size: 0.82rem; letter-spacing: 0.04em; color: #ece9f2; }
 .also { margin-top: 18px; color: var(--muted); font-size: 0.98rem; }
 .also strong { color: var(--ink); font-weight: 600; }
 
@@ -252,9 +283,11 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 }
 @media (max-width: 820px) {
   .bench-strip { margin-top: 36px; }
-  .shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px;
-    margin-inline: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding: 0 20px 10px; scrollbar-width: thin; }
-  .shots figure { flex: 0 0 62vw; max-width: 300px; scroll-snap-align: start; }
+  .shots { gap: 12px; margin-inline: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding: 0 20px; scroll-padding-left: 20px; }
+  .shots figure { flex: 0 0 72vw; max-width: 320px; }
+  .bench-head .nav-btn { display: none; }
+  .viewer-stage { grid-template-columns: minmax(0, 1fr); padding: 0 8px; }
+  .viewer-stage .nav-btn { display: none; }
 }
 @media (max-width: 480px) {
   nav.links { gap: 16px; }
@@ -383,17 +416,25 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
       </div>
 
       <div class="bench-strip">
-        <p class="label" style="margin-bottom:14px">Off the bench</p>
-        <div class="shots">
-          <figure><img src="img/f900r-600.webp" srcset="img/f900r-600.webp 600w, img/f900r-1000.webp 1000w" sizes="(max-width: 820px) 62vw, 240px" alt="Franz sitting on a black BMW F900R" width="600" height="750" loading="lazy"><figcaption>BMW F900R</figcaption></figure>
-          <figure><img src="img/bike-600.webp" srcset="img/bike-600.webp 600w, img/bike-1000.webp 1000w" sizes="(max-width: 820px) 62vw, 240px" alt="Franz sitting on a red and white Yamaha XSR900 in front of a wooden fence" width="600" height="750" loading="lazy"><figcaption>Yamaha XSR900</figcaption></figure>
-          <figure><img src="img/track-600.webp" srcset="img/track-600.webp 600w, img/track-1000.webp 1000w" sizes="(max-width: 820px) 62vw, 240px" alt="Franz leaning a white Kawasaki Ninja into a corner on a wet race track" width="600" height="750" loading="lazy"><figcaption>Track day, in the rain</figcaption></figure>
-          <figure><img src="img/paddock-600.webp" srcset="img/paddock-600.webp 600w, img/paddock-1000.webp 1000w" sizes="(max-width: 820px) 62vw, 240px" alt="Franz in a leather riding jacket checking a white Kawasaki Ninja 500 in the paddock" width="600" height="750" loading="lazy"><figcaption>Ninja 500 in the paddock</figcaption></figure>
-          <figure><img src="img/levee-600.webp" srcset="img/levee-600.webp 600w, img/levee-1000.webp 1000w" sizes="(max-width: 820px) 62vw, 240px" alt="Franz in a cycling helmet crouched on a grassy levee beside a road bike and a paved bike path" width="600" height="750" loading="lazy"><figcaption>Levee ride</figcaption></figure>
-          <figure><img src="img/mtb-600.webp" srcset="img/mtb-600.webp 600w, img/mtb-1000.webp 1000w" sizes="(max-width: 820px) 62vw, 240px" alt="Franz riding a mountain bike up a tree-lined road" width="600" height="750" loading="lazy"><figcaption>Climbing on the mountain bike</figcaption></figure>
-          <figure><img src="img/boxing-600.webp" srcset="img/boxing-600.webp 600w, img/boxing-1000.webp 1000w" sizes="(max-width: 820px) 62vw, 240px" alt="Franz throwing a punch at a heavy bag in a garage" width="600" height="750" loading="lazy"><figcaption>Heavy bag</figcaption></figure>
-          <figure><img src="img/lab-640.webp" srcset="img/lab-640.webp 640w, img/lab-960.webp 960w" sizes="(max-width: 820px) 62vw, 240px" alt="Franz in a blue lab coat sitting next to an Abbott Architect analyzer" width="640" height="800" loading="lazy"><figcaption>At the analyzer</figcaption></figure>
+        <div class="bench-head">
+          <p class="label" id="bench-label">Off the bench</p>
+          <div class="bench-ctrl">
+            <span class="bench-count" aria-live="polite"><b>01</b> / 08</span>
+            <button class="nav-btn" type="button" data-dir="-1" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button class="nav-btn" type="button" data-dir="1" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+          </div>
         </div>
+        <div class="shots" role="region" aria-labelledby="bench-label" tabindex="0">
+          <figure><img src="img/f900r-600.webp" srcset="img/f900r-600.webp 600w, img/f900r-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz sitting on a black BMW F900R" width="600" height="750" loading="lazy"><figcaption>BMW F900R</figcaption></figure>
+          <figure><img src="img/bike-600.webp" srcset="img/bike-600.webp 600w, img/bike-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz sitting on a red and white Yamaha XSR900 in front of a wooden fence" width="600" height="750" loading="lazy"><figcaption>Yamaha XSR900</figcaption></figure>
+          <figure><img src="img/track-600.webp" srcset="img/track-600.webp 600w, img/track-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz leaning a white Kawasaki Ninja into a corner on a wet race track" width="600" height="750" loading="lazy"><figcaption>Track day, in the rain</figcaption></figure>
+          <figure><img src="img/paddock-600.webp" srcset="img/paddock-600.webp 600w, img/paddock-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz in a leather riding jacket checking a white Kawasaki Ninja 500 in the paddock" width="600" height="750" loading="lazy"><figcaption>Ninja 500 in the paddock</figcaption></figure>
+          <figure><img src="img/levee-600.webp" srcset="img/levee-600.webp 600w, img/levee-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz in a cycling helmet crouched on a grassy levee beside a road bike and a paved bike path" width="600" height="750" loading="lazy"><figcaption>Levee ride</figcaption></figure>
+          <figure><img src="img/mtb-600.webp" srcset="img/mtb-600.webp 600w, img/mtb-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz riding a mountain bike up a tree-lined road" width="600" height="750" loading="lazy"><figcaption>Climbing on the mountain bike</figcaption></figure>
+          <figure><img src="img/boxing-600.webp" srcset="img/boxing-600.webp 600w, img/boxing-1000.webp 1000w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz throwing a punch at a heavy bag in a garage" width="600" height="750" loading="lazy"><figcaption>Heavy bag</figcaption></figure>
+          <figure><img src="img/lab-640.webp" srcset="img/lab-640.webp 640w, img/lab-960.webp 960w" sizes="(max-width: 820px) 72vw, 330px" alt="Franz in a blue lab coat sitting next to an Abbott Architect analyzer" width="640" height="800" loading="lazy"><figcaption>At the analyzer</figcaption></figure>
+        </div>
+        <div class="bench-progress" aria-hidden="true"><i></i></div>
         <p class="also">And when I'm not riding or training: <strong>guitar</strong>.</p>
       </div>
     </div>
@@ -440,6 +481,16 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
     </div>
   </section>
 </main>
+
+<dialog class="viewer" aria-label="Photo viewer">
+  <div class="viewer-top"><span class="viewer-count"></span><button class="nav-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="viewer-stage">
+    <button class="nav-btn" type="button" data-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <figure><img alt=""></figure>
+    <button class="nav-btn" type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+  <p class="viewer-cap"></p>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -529,6 +580,86 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
     e.preventDefault();
     el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (a.classList.contains('skip')) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
+  });
+})();
+</script>
+
+<script>
+(function () {
+  // Off the bench carousel: arrows, counter, progress line, and a full-screen viewer.
+  var track = document.querySelector('.shots');
+  if (!track) return;
+  var figs = [].slice.call(track.querySelectorAll('figure'));
+  var n = figs.length, pad = function (i) { return (i < 9 ? '0' : '') + (i + 1); };
+  var count = document.querySelector('.bench-count');
+  var bar = document.querySelector('.bench-progress i');
+  var prev = document.querySelector('.bench-head [data-dir="-1"]'), next = document.querySelector('.bench-head [data-dir="1"]');
+
+  figs.forEach(function (f, i) {
+    var img = f.querySelector('img'), cap = f.querySelector('figcaption');
+    cap.insertAdjacentHTML('afterbegin', '<span>' + pad(i) + '</span>');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'shot-open';
+    b.setAttribute('aria-label', 'View larger: ' + cap.textContent.replace(/^\d+/, ''));
+    img.parentNode.insertBefore(b, img); b.appendChild(img);
+    b.addEventListener('click', function () { open(i); });
+  });
+
+  function step() { return figs[1] ? figs[1].offsetLeft - figs[0].offsetLeft : track.clientWidth; }
+  function update() {
+    var max = track.scrollWidth - track.clientWidth;
+    var first = Math.min(n - 1, Math.round(track.scrollLeft / step()));
+    var shown = Math.max(1, Math.round(track.clientWidth / step()));
+    var last = max <= 2 ? n - 1 : (track.scrollLeft >= max - 2 ? n - 1 : Math.min(n - 1, first + shown - 1));
+    count.innerHTML = '<b>' + pad(last) + '</b> / ' + pad(n - 1);
+    bar.style.width = (Math.min(n, shown) / n * 100) + '%';
+    bar.style.marginLeft = (max > 0 ? (track.scrollLeft / max) * (100 - Math.min(n, shown) / n * 100) : 0) + '%';
+    prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max - 2;
+  }
+  [prev, next].forEach(function (b) {
+    b.addEventListener('click', function () {
+      var per = Math.max(1, Math.floor(track.clientWidth / step()));
+      track.scrollBy({ left: +b.dataset.dir * per * step() });
+    });
+  });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * step() }); }
+  });
+  var raf; track.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  window.addEventListener('resize', update); update();
+
+  // Viewer
+  var dlg = document.querySelector('.viewer');
+  if (!dlg || !dlg.showModal) return;
+  var vImg = dlg.querySelector('img'), vCap = dlg.querySelector('.viewer-cap'), vCount = dlg.querySelector('.viewer-count'), cur = 0;
+  function show(i) {
+    cur = (i + n) % n;
+    var src = figs[cur].querySelector('img');
+    var big = (src.getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0] || src.src;
+    vImg.src = big; vImg.alt = src.alt;
+    vCap.textContent = figs[cur].querySelector('figcaption').textContent.replace(/^\d+/, '');
+    vCount.textContent = pad(cur) + ' / ' + pad(n - 1);
+    var pre = new Image(); pre.src = (figs[(cur + 1) % n].querySelector('img').getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0];
+  }
+  function open(i) { show(i); dlg.showModal(); document.documentElement.style.overflow = 'hidden'; }
+  dlg.addEventListener('close', function () {
+    document.documentElement.style.overflow = '';
+    track.scrollTo({ left: figs[cur].offsetLeft - figs[0].offsetLeft });
+    var btn = figs[cur].querySelector('.shot-open'); if (btn) btn.focus({ preventScroll: true });
+  });
+  dlg.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { show(cur + +b.dataset.step); }); });
+  dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.tagName === 'FIGURE' || e.target.classList.contains('viewer-stage')) dlg.close(); });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft') show(cur - 1);
+  });
+  var x0 = null;
+  dlg.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
   });
 })();
 </script>
