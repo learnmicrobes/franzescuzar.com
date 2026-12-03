@@ -324,8 +324,8 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 .portrait-stack .specimen { animation: settle .9s .3s cubic-bezier(.2,.8,.2,1) both; }
 .barcode { position: relative; }
 .barcode::after { content: ""; position: absolute; top: 0; left: -8px; width: calc(var(--scan-w, 180px) + 16px); height: 2px; border-radius: 2px; background: #ff3b3b; box-shadow: 0 0 6px 1px rgba(255, 59, 59, .8), 0 0 18px rgba(255, 59, 59, .45); opacity: 0; animation: scan 4.5s 1.3s ease-in-out infinite; }
-.project { position: relative; transition: border-color .25s ease; }
-.project:hover, .project:focus-within { border-color: var(--accent); }
+.project { position: relative; border-color: var(--accent); transition: box-shadow .25s ease; }
+.project:hover { box-shadow: 0 0 0 1px var(--accent); }
 /* The Visit link covers the whole card, so anywhere on the card opens the site */
 .project .visit::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .project:hover .visit { text-decoration: underline; text-underline-offset: 4px; }
