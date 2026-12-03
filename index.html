@@ -175,7 +175,7 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin: 4px 0 0; padding: 14px 0 0; border-top: 1px dashed var(--line); list-style: none; }
 .fields li { font-size: 0.93rem; padding-left: 16px; position: relative; }
 .fields li::before { content: "+"; position: absolute; left: 0; color: var(--accent); font-family: var(--font-mono); }
-.visit { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; color: var(--accent); }
+.visit { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; padding-block: 10px; margin-bottom: -10px; font-weight: 600; text-decoration: none; color: var(--accent); }
 .visit:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Now */
@@ -273,7 +273,7 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 footer { padding-block: 36px 90px; border-top: 1px solid var(--line); }
 .foot-left { display: inline-flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .socials { display: inline-flex; gap: 6px; }
-.socials a { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); transition: border-color .2s, color .2s, transform .2s; }
+.socials a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); transition: border-color .2s, color .2s, transform .2s; }
 .socials a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 .socials svg { width: 16px; height: 16px; }
 footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 0.9rem; }
@@ -318,8 +318,23 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   .viewer-stage { grid-template-columns: minmax(0, 1fr); padding: 0 8px; }
   .viewer-stage .nav-btn { display: none; }
 }
+@media (max-width: 600px) {
+  /* Compact sticky bar on phones: FE mark plus the four links, always in reach */
+  header.top { position: sticky; top: 0; z-index: 30; padding-block: 6px; background: color-mix(in srgb, var(--bg) 86%, transparent);
+    -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px); border-bottom: 1px solid var(--line); }
+  header.top .wrap { flex-wrap: nowrap; gap: 8px; }
+  .mark-name { display: none; }
+  .mark .mono-box { width: 40px; height: 40px; }
+  nav.links { gap: 2px; flex-wrap: nowrap; }
+  nav.links a { padding: 12px 9px; font-size: 0.92rem; }
+  main section, .hero { scroll-margin-top: 58px; }
+  .hero { padding-top: 28px; }
+  .numbers dd { font-size: clamp(1.6rem, 8.4vw, 2.2rem); }
+  .numbers { margin-top: 32px; }
+  .trend { margin-top: 22px; }
+  .sec-head { margin-bottom: 26px; }
+}
 @media (max-width: 480px) {
-  nav.links { gap: 16px; }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .btn { padding: 11px 16px; font-size: 0.92rem; }
   .now-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -332,7 +347,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="/" aria-label="Franz Escuzar, home"><span class="mono-box">FE</span> Franz Escuzar</a>
+    <a class="mark" href="/" aria-label="Franz Escuzar, home"><span class="mono-box">FE</span> <span class="mark-name">Franz Escuzar</span></a>
     <nav class="links" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#about">About</a>
@@ -426,7 +441,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
         </article>
       </div>
       <div class="numbers">
-        <p class="label">Learn Microbes · last 28 days · Nov 4 to Dec 1, 2026</p>
+        <p class="label">Learn Microbes · Nov 4 to Dec 1, 2026</p>
         <dl>
           <div><dd data-count="1410">1,410</dd><dt>people used it</dt></div>
           <div><dd data-count="10121">10,121</dd><dt>interactions</dt></div>
