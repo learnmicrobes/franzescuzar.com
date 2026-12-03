@@ -210,6 +210,22 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .trend-plot.hovering .trend-peak { opacity: 0; }
 .trend figcaption { display: flex; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); }
 @media (max-width: 480px) { .trend-plot { height: 130px; } }
+.places { margin-top: 22px; }
+.places-label { margin: 0 0 10px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.places-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.places-list li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.88rem; }
+.places-list img { width: 20px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+.places-list span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); }
+.share-btn { margin-top: 22px; gap: 8px; }
+.share-btn svg, .socials button svg { width: 17px; height: 17px; }
+.socials button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: none; cursor: pointer; padding: 0; transition: border-color .2s, color .2s, transform .2s; }
+.socials button:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.share-pop { position: fixed; z-index: 60; width: 220px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px; box-shadow: 0 16px 40px rgba(0,0,0,.25); display: grid; }
+.share-pop[hidden] { display: none; }
+.share-title { margin: 4px 8px 6px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.share-pop a, .share-pop button { text-align: left; padding: 10px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; background: none; border: 0; font: inherit; font-size: 0.95rem; cursor: pointer; }
+.share-pop a:hover, .share-pop button:hover { background: var(--accent-soft); }
+.share-copy.done { color: var(--accent); }
 .numbers-cities { margin: 16px 0 0; color: var(--muted); font-size: 0.9rem; }
 @media (max-width: 480px) { .numbers dl { gap: 10px; } .numbers dt { font-size: 0.82rem; } }
 .fdl { width: 1.3em; height: 1.3em; fill: var(--gold, #d3bc8d); vertical-align: -0.25em; margin-right: 8px; }
@@ -277,6 +293,15 @@ footer { padding-block: 36px 90px; border-top: 1px solid var(--line); }
 .socials a:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 .socials svg { width: 16px; height: 16px; }
 footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); font-size: 0.9rem; }
+
+/* Specimen lookup: values fill in after the barcode scan, like pulling up a patient in the LIS */
+.js-scan .specimen dd { position: relative; color: transparent; transition: color .35s ease; }
+.js-scan .specimen dd::before { content: ""; position: absolute; left: 0; top: 50%; height: 7px; margin-top: -4px; width: min(70%, 9em); border-radius: 4px; background: var(--line); transition: opacity .25s ease; }
+.js-scan .specimen dd sup { color: inherit; }
+.js-scan .specimen.resulted dd { color: var(--ink); }
+.js-scan .specimen.resulted dd::before { opacity: 0; }
+.spec-status { transition: color .3s; }
+.specimen.resulted .spec-status { color: var(--accent); font-weight: 600; }
 
 /* Motion: light, lab-flavored, all disabled under reduced motion */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -372,7 +397,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 
       <div class="portrait-stack">
       <aside class="specimen" aria-label="About Franz, written as a specimen label">
-                <div class="strip"><b>ACC# FE-2026-001</b><span>STAT</span></div>
+                <div class="strip"><b>ACC# FE-2026-001</b><span class="spec-status" data-done="FINAL">STAT</span></div>
         <dl>
           <dt>Name</dt><dd>Escuzar, Franz</dd>
           <dt>Cred.</dt><dd>MLS(ASCP<sup>i</sup>)</dd>
@@ -464,7 +489,10 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
           </div>
           <figcaption><span>Nov 4</span><span>Visitors per day</span><span>Dec 1</span></figcaption>
         </figure>
-        <p class="numbers-cities">Top cities: Singapore, The Dalles, New York, Ashburn, Houston, Manila</p>
+        <div class="places">
+          <p class="places-label">Top cities</p>
+          <ul class="places-list"><li><img src="img/flags/sg.svg" alt="Singapore" width="20" height="15" loading="lazy">Singapore<span>390</span></li><li><img src="img/flags/us.svg" alt="United States" width="20" height="15" loading="lazy">The Dalles<span>23</span></li><li><img src="img/flags/us.svg" alt="United States" width="20" height="15" loading="lazy">New York<span>15</span></li><li><img src="img/flags/us.svg" alt="United States" width="20" height="15" loading="lazy">Ashburn<span>11</span></li><li><img src="img/flags/us.svg" alt="United States" width="20" height="15" loading="lazy">Houston<span>9</span></li><li><img src="img/flags/ph.svg" alt="Philippines" width="20" height="15" loading="lazy">Manila<span>9</span></li><li><img src="img/flags/ph.svg" alt="Philippines" width="20" height="15" loading="lazy">Davao City<span>8</span></li><li><img src="img/flags/pk.svg" alt="Pakistan" width="20" height="15" loading="lazy">Lahore<span>8</span></li><li><img src="img/flags/cn.svg" alt="China" width="20" height="15" loading="lazy">Beijing<span>7</span></li><li><img src="img/flags/us.svg" alt="United States" width="20" height="15" loading="lazy">Chicago<span>7</span></li></ul>
+        </div>
       </div>
     </div>
   </section>
@@ -539,6 +567,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
       <div>
         <h2>Say hello.</h2>
         <p class="copy">Questions about Learn Microbes, an idea for a collaboration, or just want to talk lab life, bikes, or code? Email me or send a message. I read everything that comes in.</p>
+        <button class="btn share-btn" type="button" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>Share this site</button>
       </div>
       <ul class="channels">
         <li><a class="row" href="mailto:franzescuzar@gmail.com"><span class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</span><span class="v">franzescuzar@gmail.com</span></a></li>
@@ -559,9 +588,19 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   </div>
 </dialog>
 
+<div class="share-pop" role="dialog" aria-label="Share franzescuzar.com" hidden>
+  <p class="share-title">Share franzescuzar.com</p>
+  <button type="button" class="share-copy">Copy link</button>
+  <a target="_blank" rel="noopener" data-net="x">X</a>
+  <a target="_blank" rel="noopener" data-net="facebook">Facebook</a>
+  <a target="_blank" rel="noopener" data-net="linkedin">LinkedIn</a>
+  <a target="_blank" rel="noopener" data-net="whatsapp">WhatsApp</a>
+  <a data-net="email">Email</a>
+</div>
+
 <footer>
   <div class="wrap">
-    <span class="foot-left"><span>© 2026 Franz Escuzar</span><span class="socials"><a href="https://www.instagram.com/franzescuzar" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><a href="https://www.facebook.com/franzescuzar" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9a23 23 0 00-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22h3.4z"/></svg></a><a href="https://x.com/franzescu" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></span></span>
+    <span class="foot-left"><span>© 2026 Franz Escuzar</span><span class="socials"><button type="button" data-share aria-label="Share this site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg></button><a href="https://www.instagram.com/franzescuzar" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><a href="https://www.facebook.com/franzescuzar" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9a23 23 0 00-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22h3.4z"/></svg></a><a href="https://x.com/franzescu" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></span></span>
     <span class="made"><svg class="fdl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8c-1.9 2.2-2.6 4.6-2.1 7 .3 1.5 1.1 2.6 2.1 3.4 1-.8 1.8-1.9 2.1-3.4.5-2.4-.2-4.8-2.1-7Z"/><path d="M10.9 12.6c-.6-1.9-2.2-3.4-4.2-3.6-1.7-.1-3 1.1-2.9 2.6.1 1.2 1.1 2 2.2 1.8.9-.1 1.4-.9 1.2-1.6.8.2 1.5 1 1.8 1.9l1.9-1.1Z"/><path d="M13.1 12.6c.6-1.9 2.2-3.4 4.2-3.6 1.7-.1 3 1.1 2.9 2.6-.1 1.2-1.1 2-2.2 1.8-.9-.1-1.4-.9-1.2-1.6-.8.2-1.5 1-1.8 1.9l-1.9-1.1Z"/><rect x="6.6" y="12.9" width="10.8" height="1.9" rx=".95"/><path d="M11 15.4h2l.3 3.4c.4 1.2 1.3 1.8 2.3 1.7-.8 1-2.4 1.3-3.6.4-1.2.9-2.8.6-3.6-.4 1 .1 1.9-.5 2.3-1.7l.3-3.4Z"/></svg>Built in New Orleans, between shifts.</span>
   </div>
 </footer>
@@ -780,6 +819,67 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   plot.addEventListener('pointermove', function (e) { show(e.clientX); });
   plot.addEventListener('pointerdown', function (e) { show(e.clientX); });
   plot.addEventListener('pointerleave', function () { hov.classList.remove('on'); plot.classList.remove('hovering'); });
+})();
+</script>
+
+<script>
+(function () {
+  // Specimen lookup: after the first laser pass, the values fill in one by one.
+  var spec = document.querySelector('.portrait-stack .specimen');
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!spec || still) return;
+  document.documentElement.classList.add('js-scan');
+  var dds = spec.querySelectorAll('dd'), st = spec.querySelector('.spec-status');
+  st.textContent = 'PENDING';
+  dds.forEach(function (d, i) { d.style.transitionDelay = (i * 0.14) + 's'; });
+  setTimeout(function () {
+    spec.classList.add('resulted');
+    setTimeout(function () { st.textContent = st.dataset.done; }, dds.length * 140 + 200);
+  }, 2100);
+})();
+</script>
+<script>
+(function () {
+  // Share: the phone's own share sheet when there is one, otherwise a small menu.
+  var url = 'https://franzescuzar.com', title = 'Franz Escuzar', text = 'Clinical laboratory scientist in New Orleans who builds Learn Microbes and Campus Walk.';
+  var pop = document.querySelector('.share-pop'); if (!pop) return;
+  var links = {
+    x: 'https://x.com/intent/post?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text),
+    facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url),
+    linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url),
+    whatsapp: 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url),
+    email: 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(text + '\n\n' + url)
+  };
+  pop.querySelectorAll('[data-net]').forEach(function (a) { a.href = links[a.dataset.net]; });
+  var copyBtn = pop.querySelector('.share-copy'), opener = null;
+  function close() { pop.hidden = true; if (opener) opener.setAttribute('aria-expanded', 'false'); }
+  function open(btn) {
+    opener = btn; btn.setAttribute('aria-expanded', 'true');
+    pop.hidden = false; copyBtn.textContent = 'Copy link'; copyBtn.classList.remove('done');
+    var r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    var left = Math.min(window.innerWidth - w - 12, Math.max(12, r.left + r.width / 2 - w / 2));
+    var top = r.top - h - 10; if (top < 12) top = r.bottom + 10;
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+    copyBtn.focus();
+  }
+  document.querySelectorAll('[data-share]').forEach(function (btn) {
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+        navigator.share({ title: title, text: text, url: url }).catch(function () {});
+        return;
+      }
+      pop.hidden ? open(btn) : close();
+    });
+  });
+  copyBtn.addEventListener('click', function () {
+    function ok() { copyBtn.textContent = 'Link copied'; copyBtn.classList.add('done'); }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, ok); else ok();
+  });
+  document.addEventListener('click', function (e) { if (!pop.hidden && !pop.contains(e.target)) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { close(); opener && opener.focus(); } });
+  window.addEventListener('scroll', function () { if (!pop.hidden) close(); }, { passive: true });
 })();
 </script>
 
