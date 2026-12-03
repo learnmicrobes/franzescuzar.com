@@ -260,9 +260,9 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .shots::-webkit-scrollbar { display: none; }
 .shots figure { flex: 0 0 calc((100% - 48px) / 3.4); margin: 0; display: grid; position: relative; align-content: start; scroll-snap-align: start; }
 .shot-open { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; overflow: hidden; width: 100%; }
-.shots img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--accent-soft);
+.shots img, .shots video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--accent-soft);
   transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .3s; }
-.shot-open:hover img { transform: scale(1.03); }
+.shot-open:hover img, .shot-open:hover video { transform: scale(1.03); }
 .shots figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .bench-progress { height: 2px; background: var(--line); border-radius: 2px; margin-top: 18px; overflow: hidden; }
 .bench-progress i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 2px; transition: width .3s ease, margin-left .3s ease; }
@@ -274,6 +274,9 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 @keyframes vfade { from { opacity: 0; } }
 .viewer-top { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em; color: #a8a397; }
 .viewer-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 0 16px; min-height: 0; }
+.viewer-stage video { justify-self: center; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 8px; min-height: 0; display: none; }
+.viewer.is-video .viewer-stage img { display: none; }
+.viewer.is-video .viewer-stage video { display: block; }
 .viewer-stage img { justify-self: center; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 8px; min-height: 0; }
 .viewer figure { margin: 0; height: 100%; min-height: 0; display: grid; place-items: center; }
 .viewer .nav-btn { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); color: #f4f2ec; width: 46px; height: 46px; }
@@ -542,6 +545,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
           <figure><img src="img/f900r-600.webp" srcset="img/f900r-600.webp 600w, img/f900r-1000.webp 1000w" sizes="(max-width: 820px) min(72vw, 320px), 300px" alt="Franz sitting on a black BMW F900R" width="600" height="750" loading="lazy" decoding="async"><figcaption>BMW F900R</figcaption></figure>
           <figure><img src="img/boxing-600.webp" srcset="img/boxing-600.webp 600w, img/boxing-1000.webp 1000w" sizes="(max-width: 820px) min(72vw, 320px), 300px" alt="Franz throwing a punch at a heavy bag in a garage" width="600" height="750" loading="lazy" decoding="async"><figcaption>Heavy bag</figcaption></figure>
           <figure><img src="img/levee-600.webp" srcset="img/levee-600.webp 600w, img/levee-1000.webp 1000w" sizes="(max-width: 820px) min(72vw, 320px), 300px" alt="Franz in a cycling helmet crouched on a grassy levee beside a road bike and a paved bike path" width="600" height="750" loading="lazy" decoding="async"><figcaption>Levee ride</figcaption></figure>
+          <figure><video class="demo" muted loop playsinline preload="none" poster="media/desk-poster.jpg" width="540" height="960" aria-label="Franz typing at his desk at night, with code and a site map on his monitors"><source src="media/desk.mp4" type="video/mp4"></video><figcaption>Late-night build session</figcaption></figure>
           <figure><img src="img/track-600.webp" srcset="img/track-600.webp 600w, img/track-1000.webp 1000w" sizes="(max-width: 820px) min(72vw, 320px), 300px" alt="Franz leaning a white Kawasaki Ninja into a corner on a wet race track" width="600" height="750" loading="lazy" decoding="async"><figcaption>Track day, in the rain</figcaption></figure>
           <figure><img src="img/lab-640.webp" srcset="img/lab-640.webp 640w, img/lab-960.webp 960w" sizes="(max-width: 820px) min(72vw, 320px), 300px" alt="Franz in a blue lab coat sitting next to an Abbott Architect analyzer" width="640" height="800" loading="lazy" decoding="async"><figcaption>At the analyzer</figcaption></figure>
           <figure><img src="img/bike-600.webp" srcset="img/bike-600.webp 600w, img/bike-1000.webp 1000w" sizes="(max-width: 820px) min(72vw, 320px), 300px" alt="Franz sitting on a red and white Yamaha XSR900 in front of a wooden fence" width="600" height="750" loading="lazy" decoding="async"><figcaption>Yamaha XSR900</figcaption></figure>
@@ -600,7 +604,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   <div class="viewer-top"><span class="viewer-count"></span><button class="nav-btn" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="viewer-stage">
     <button class="nav-btn" type="button" data-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <figure><img alt="" decoding="async"></figure>
+    <figure><img alt="" decoding="async"><video muted loop playsinline preload="none"></video></figure>
     <button class="nav-btn" type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
 </dialog>
@@ -730,7 +734,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   var prev = document.querySelector('.bench-head [data-dir="-1"]'), next = document.querySelector('.bench-head [data-dir="1"]');
 
   figs.forEach(function (f, i) {
-    var img = f.querySelector('img'), cap = f.querySelector('figcaption');
+    var img = f.querySelector('img, video'), cap = f.querySelector('figcaption');
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'shot-open';
     b.setAttribute('aria-label', 'View larger: ' + cap.textContent);
@@ -764,18 +768,29 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   // Viewer
   var dlg = document.querySelector('.viewer');
   if (!dlg || !dlg.showModal) return;
-  var vImg = dlg.querySelector('img'), vCount = dlg.querySelector('.viewer-count'), cur = 0;
+  var vImg = dlg.querySelector('img'), vVid = dlg.querySelector('video'), vCount = dlg.querySelector('.viewer-count'), cur = 0;
   function show(i) {
     cur = (i + n) % n;
-    var src = figs[cur].querySelector('img');
-    var big = (src.getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0] || src.src;
-    vImg.src = big; vImg.alt = src.alt;
+    var clip = figs[cur].querySelector('video');
+    dlg.classList.toggle('is-video', !!clip);
+    if (clip) {
+      vVid.poster = clip.poster; vVid.setAttribute('aria-label', clip.getAttribute('aria-label'));
+      var vs = clip.querySelector('source').getAttribute('src');
+      if (vVid.getAttribute('src') !== vs) vVid.src = vs;
+      var pr = vVid.play(); if (pr && pr.catch) pr.catch(function () {});
+    } else {
+      vVid.pause();
+      var src = figs[cur].querySelector('img');
+      var big = (src.getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0] || src.src;
+      vImg.src = big; vImg.alt = src.alt;
+    }
     vCount.textContent = pad(cur) + ' / ' + pad(n - 1);
-    var pre = new Image(); pre.src = (figs[(cur + 1) % n].querySelector('img').getAttribute('srcset') || '').split(',').pop().trim().split(' ')[0];
+    var nx = figs[(cur + 1) % n].querySelector('img');
+    if (nx) { var pre = new Image(); pre.src = (nx.getAttribute('srcset') || nx.src).split(',').pop().trim().split(' ')[0]; }
   }
   function open(i) { show(i); dlg.showModal(); document.documentElement.style.overflow = 'hidden'; }
   dlg.addEventListener('close', function () {
-    document.documentElement.style.overflow = '';
+    document.documentElement.style.overflow = ''; vVid.pause();
     track.scrollTo({ left: figs[cur].offsetLeft - figs[0].offsetLeft });
     var btn = figs[cur].querySelector('.shot-open'); if (btn) btn.focus({ preventScroll: true });
   });
