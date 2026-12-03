@@ -162,6 +162,10 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .project .art { background: var(--accent-soft); display: grid; place-items: center; padding: 28px; min-height: 260px; }
 .project .art.photo-art { padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
 .project .art.photo-art img, .project .art.photo-art video { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .18); background: var(--surface); }
+@media (min-width: 821px) {
+  .project { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .project .art.photo-art { background: transparent; padding: 24px 0 24px 24px; }
+}
 .project .art svg { width: 100%; max-width: 280px; height: auto; display: block; }
 .project .body { padding: 30px 32px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .project .meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -328,7 +332,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   .hero .wrap, .now-grid, .contact { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .project { grid-template-columns: minmax(0, 1fr); }
   .project .art { min-height: 200px; }
-  .project .art.photo-art { min-height: 0; padding: 20px; }
+  .project .art.photo-art { min-height: 0; padding: 20px 20px 0; background: transparent; }
   .portrait-stack .specimen { margin: 0; max-width: none; transform: none; }
   .project .body { padding: 24px 22px; }
   .hero { padding-block: 24px 48px; }
