@@ -200,7 +200,8 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .now-list li:first-child { border-top: 1px solid var(--line); }
 .now-list .k { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
 .desk-clip { margin: 28px 0 0; max-width: 360px; }
-.desk-clip video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--accent-soft); }
+.story .lab-shot { margin-top: 12px; }
+.desk-clip video, .desk-clip img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--accent-soft); }
 .desk-clip figcaption { margin-top: 10px; }
 .now-intro { font-size: 1.12rem; color: var(--muted); max-width: 30em; }
 .now-intro strong { color: var(--ink); font-weight: 600; }
@@ -531,6 +532,10 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
           <p>I'm a clinical laboratory scientist who likes to build things, and those two sides of me keep meeting in the middle.</p>
           <p>In the lab, my job is accuracy. Every result I report is a piece of someone's diagnosis, so I care about getting details right and explaining them clearly.</p>
           <p>Building on the web started as a way to make what I learned easier for other people to understand. Learn Microbes came from that. Campus Walk came from wanting to rebuild a real place in 3D that anyone can explore.</p>
+          <figure class="desk-clip lab-shot">
+            <img src="img/lab-640.webp" srcset="img/lab-640.webp 640w, img/lab-960.webp 960w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz in a blue lab coat sitting next to a lab analyzer" width="640" height="800" loading="lazy" decoding="async">
+            <figcaption class="label">At the bench</figcaption>
+          </figure>
         </div>
         <div class="bench-strip">
           <div class="bench-head">
@@ -541,7 +546,6 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
             <figure><img src="img/boxing-600.webp" srcset="img/boxing-600.webp 600w, img/boxing-1000.webp 1000w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz throwing a punch at a heavy bag in a garage" width="600" height="750" loading="lazy" decoding="async"><figcaption>Heavy bag</figcaption></figure>
             <figure><img src="img/levee-600.webp" srcset="img/levee-600.webp 600w, img/levee-1000.webp 1000w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz in a cycling helmet crouched on a grassy levee beside a road bike and a paved bike path" width="600" height="750" loading="lazy" decoding="async"><figcaption>Levee ride</figcaption></figure>
             <figure><img src="img/track-600.webp" srcset="img/track-600.webp 600w, img/track-1000.webp 1000w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz leaning a white Kawasaki Ninja into a corner on a wet race track" width="600" height="750" loading="lazy" decoding="async"><figcaption>Track day, in the rain</figcaption></figure>
-            <figure><img src="img/lab-640.webp" srcset="img/lab-640.webp 640w, img/lab-960.webp 960w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz in a blue lab coat sitting next to an Abbott Architect analyzer" width="640" height="800" loading="lazy" decoding="async"><figcaption>At the analyzer</figcaption></figure>
             <figure><img src="img/bike-600.webp" srcset="img/bike-600.webp 600w, img/bike-1000.webp 1000w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz sitting on a red and white Yamaha XSR900 in front of a wooden fence" width="600" height="750" loading="lazy" decoding="async"><figcaption>Yamaha XSR900</figcaption></figure>
             <figure><img src="img/mtb-600.webp" srcset="img/mtb-600.webp 600w, img/mtb-1000.webp 1000w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz riding a mountain bike up a tree-lined road" width="600" height="750" loading="lazy" decoding="async"><figcaption>Climbing on the mountain bike</figcaption></figure>
             <figure><img src="img/paddock-600.webp" srcset="img/paddock-600.webp 600w, img/paddock-1000.webp 1000w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz in a leather riding jacket checking a white Kawasaki Ninja 500 in the paddock" width="600" height="750" loading="lazy" decoding="async"><figcaption>Ninja 500 in the paddock</figcaption></figure>
