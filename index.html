@@ -206,7 +206,9 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .desk-clip video, .desk-clip img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--accent-soft); }
 .desk-clip figcaption { margin-top: 10px; }
 .now-intro { font-size: 1.12rem; color: var(--muted); max-width: 30em; }
-.now-intro strong { color: var(--ink); font-weight: 600; }
+.now-sub .k { color: var(--accent); }
+.now-sub b { display: block; font-weight: 600; color: var(--ink); }
+.now-sub small { display: block; margin-top: 4px; font-size: 0.95rem; line-height: 1.55; color: var(--muted); }
 .now-sub { margin: 28px 0 0; }
 .now-list .k time { white-space: nowrap; }
 
@@ -563,22 +565,22 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
     <div class="wrap">
       <div class="sec-head">
         <h2>Now</h2>
-        <p class="label">Updated <time datetime="2026-12-02">Dec 2, 2026</time></p>
+        <p class="label">Updated <time datetime="2026-12-04">Dec 4, 2026</time></p>
       </div>
       <div class="now-grid">
         <div>
-          <p class="now-intro">What has my attention right now, and a dated log of what changed. <strong>Check here to see what's next.</strong></p>
+          <p class="now-intro">What I'm focused on this month. I update it when something changes.</p>
           <ul class="now-list now-sub" aria-label="Currently">
-            <li><span class="k">Growing</span><span>Learn Microbes. Around 120 people use it regularly, and my focus is getting it in front of more students and lab professionals.</span></li>
-            <li><span class="k">Learning</span><span>Better ways to build interactive tools for the web.</span></li>
-            <li><span class="k">Off the clock</span><span>Riding, when the weather allows.</span></li>
+            <li><span class="k">Growing</span><span><b>Learn Microbes</b><small>About 1,300 visitors in November and climbing week over week. Next is getting it in front of more students and lab professionals.</small></span></li>
+            <li><span class="k">Learning</span><span><b>Interactive 3D on the web</b><small>The tech behind Campus Walk, and how to make tools that teach by letting you explore.</small></span></li>
+            <li><span class="k">Off the clock</span><span><b>Riding the F900R</b><small>Around New Orleans when the weather allows. Cycling and boxing when it doesn't.</small></span></li>
           </ul>
         </div>
         <div>
           <p class="label" style="margin-bottom:14px">Log</p>
           <ol class="now-list">
-            <li><span class="k"><time datetime="2026-12-02">Dec 2, 2026</time></span><span>Swapped the illustrated portrait for real photos, added an off-the-bench gallery, short screen recordings of both projects, and cleaned up the site.</span></li>
-            <li><span class="k"><time datetime="2026-12-01">Dec 1, 2026</time></span><span>franzescuzar.com went live.</span></li>
+            <li><span class="k"><time datetime="2026-12-01">Dec 2026</time></span><span>Launched franzescuzar.com, one home for everything I build.</span></li>
+            <li><span class="k"><time datetime="2026-11">Nov 2026</time></span><span>Learn Microbes passed about 1,300 visitors in a month.</span></li>
           </ol>
           <figure class="desk-clip">
             <video class="demo" muted loop playsinline preload="none" poster="media/desk-poster.jpg" width="540" height="960" aria-label="Franz typing at his desk at night, with code and a site map on his monitors"><source src="media/desk.mp4" type="video/mp4"></video>
