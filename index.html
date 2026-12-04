@@ -152,11 +152,19 @@ nav.links a:hover { color: var(--ink); }
 .specimen dl { margin: 0; padding: 14px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
 .specimen dt { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; padding-top: 2px; }
 .specimen dd { margin: 0; }
-.spec-foot { display: flex; align-items: flex-end; gap: 14px; margin: 0 14px 14px; }
+.spec-foot { display: flex; align-items: flex-end; gap: 14px; margin: 0 14px 14px; position: relative; }
+.scanner { position: absolute; left: 90px; top: 10px; width: 150px; height: auto; opacity: 0; pointer-events: none; transform-origin: 80% 90%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.sc-body, .sc-grip { fill: #2a2a2a; }
+.sc-top { fill: #3d3d3d; }
+.sc-trig, .sc-bezel { fill: #161616; }
+.sc-win { fill: #c9302c; }
+.sc-led { fill: #555; }
+/* Nitrile glove */
+.sc-hand, .sc-thumb { fill: #7886c9; stroke: #5b69ad; stroke-width: 1.2; stroke-linejoin: round; }
+.sc-thumb { fill: #8693d3; }
+.sc-crease { fill: none; stroke: #5b69ad; stroke-width: 1.2; stroke-linecap: round; }
 .barcode.qr { width: 84px; height: 84px; flex: none; border-radius: 4px; overflow: visible; }
 .qr-code { display: block; width: 100%; height: 100%; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
-.spec-id { margin: 0; display: grid; gap: 2px; font-size: 0.68rem; letter-spacing: 0.06em; color: var(--muted); }
-.spec-id span:first-child { color: var(--ink); }
 .specimen .stain { position: absolute; right: -28px; top: 46px; width: 90px; height: 90px; border-radius: 50%; background: var(--accent); opacity: .08; }
 
 /* Sections */
@@ -197,7 +205,13 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .visit:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Now */
-.now-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+.now-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; }
+.now-log-label { margin: 36px 0 14px; }
+/* On wide screens the desk clip fills the right column and ends level with the Log */
+.now-grid { align-items: start; }
+.now-clip { position: relative; align-self: stretch; }
+.now-clip .desk-clip { position: absolute; inset: 0; margin: 0; max-width: none; display: flex; flex-direction: column; }
+.now-clip .desk-clip video { flex: 1; min-height: 0; height: 0; aspect-ratio: auto; }
 .now-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .now-list li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .now-list li:first-child { border-top: 1px solid var(--line); }
@@ -329,14 +343,21 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 /* Motion: light, lab-flavored, all disabled under reduced motion */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes settle { from { opacity: 0; transform: translate(10px, 18px) rotate(4deg); } to { opacity: 1; } }
-@keyframes scan { 0% { transform: translateY(0); opacity: 0; } 4% { opacity: 1; } 15% { transform: translateY(82px); } 26% { transform: translateY(0); } 30% { opacity: 1; } 34%, 100% { transform: translateY(0); opacity: 0; } }
+@keyframes scan { 0%, 9% { transform: translateY(20px); opacity: 0; } 10% { opacity: 1; } 12.5% { transform: translateY(62px); } 15% { transform: translateY(20px); opacity: 1; } 16%, 100% { transform: translateY(20px); opacity: 0; } }
+/* A handheld scanner comes in, aims at the QR code, beeps, and goes back to the bench */
+@keyframes scanner { 0% { opacity: 0; transform: translate(70px, 70px) rotate(14deg); } 3% { opacity: 1; } 8%, 18% { opacity: 1; transform: none; } 25% { opacity: 1; transform: translate(70px, 70px) rotate(14deg); } 27%, 100% { opacity: 0; transform: translate(70px, 70px) rotate(14deg); } }
+@keyframes led { 0%, 15% { fill: #555; } 15.5%, 19% { fill: #3ddc84; } 20%, 100% { fill: #555; } }
+@keyframes beep { 0%, 15% { box-shadow: 0 0 0 1px var(--line); } 15.5% { box-shadow: 0 0 0 3px #3ddc84; } 19%, 100% { box-shadow: 0 0 0 1px var(--line); } }
+.js-scan .scanner { animation: scanner 12s .6s cubic-bezier(.3,.7,.3,1) infinite; }
+.js-scan .sc-led { animation: led 12s .6s infinite; }
+.js-scan .qr-code { animation: beep 12s .6s infinite; }
 .hero .label, .hero h1, .hero .lede, .hero .cta-row { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
 .hero h1 { animation-delay: .08s; }
 .hero .lede { animation-delay: .18s; }
 .hero .cta-row { animation-delay: .28s; }
 .portrait-stack .specimen { animation: settle .9s .3s cubic-bezier(.2,.8,.2,1) both; }
 .barcode { position: relative; }
-.barcode::after { content: ""; position: absolute; top: 0; left: -8px; width: calc(100% + 16px); height: 2px; border-radius: 2px; background: #ff3b3b; box-shadow: 0 0 6px 1px rgba(255, 59, 59, .8), 0 0 18px rgba(255, 59, 59, .45); opacity: 0; animation: scan 4.5s 1.3s ease-in-out infinite; }
+.barcode::after { content: ""; position: absolute; top: 0; left: -8px; width: calc(100% + 16px); height: 2px; border-radius: 2px; background: #ff3b3b; box-shadow: 0 0 6px 1px rgba(255, 59, 59, .8), 0 0 18px rgba(255, 59, 59, .45); opacity: 0; animation: scan 12s .6s ease-in-out infinite; }
 .project { position: relative; border-color: var(--accent); transition: box-shadow .25s ease; }
 .project:hover { box-shadow: 0 0 0 1px var(--accent); }
 /* The Visit link covers the whole card, so anywhere on the card opens the site */
@@ -352,6 +373,8 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 @media (prefers-reduced-motion: reduce) { .reveal-pending { opacity: 1; transform: none; } }
 
 @media (max-width: 820px) {
+  .now-clip .desk-clip { position: static; }
+  .now-clip .desk-clip video { flex: none; height: auto; aspect-ratio: 4 / 5; }
   .hero .wrap, .now-grid, .contact { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .project { grid-template-columns: minmax(0, 1fr); }
   .project .art { min-height: 200px; }
@@ -439,7 +462,18 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
         </dl>
         <div class="spec-foot">
           <div class="barcode qr" id="barcode"><svg class="qr-code" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><rect width="29" height="29" fill="#fff"/><path fill="#111" d="M2 2h7v1h-7zM10 2h2v1h-2zM13 2h2v1h-2zM20 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h2v1h-2zM14 4h2v1h-2zM17 4h1v1h-1zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM20 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h2v1h-2zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM13 7h2v1h-2zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h7v1h-7zM11 9h1v1h-1zM14 9h2v1h-2zM17 9h1v1h-1zM2 10h1v1h-1zM5 10h7v1h-7zM13 10h2v1h-2zM16 10h4v1h-4zM22 10h1v1h-1zM24 10h3v1h-3zM2 11h1v1h-1zM6 11h2v1h-2zM10 11h1v1h-1zM12 11h3v1h-3zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h5v1h-5zM2 12h4v1h-4zM7 12h3v1h-3zM12 12h1v1h-1zM14 12h7v1h-7zM23 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM6 13h2v1h-2zM9 13h3v1h-3zM17 13h3v1h-3zM21 13h1v1h-1zM23 13h4v1h-4zM3 14h6v1h-6zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h2v1h-2zM20 14h2v1h-2zM26 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM16 15h3v1h-3zM22 15h1v1h-1zM25 15h1v1h-1zM2 16h3v1h-3zM6 16h3v1h-3zM10 16h5v1h-5zM16 16h2v1h-2zM20 16h1v1h-1zM22 16h5v1h-5zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM19 17h3v1h-3zM23 17h2v1h-2zM26 17h1v1h-1zM2 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h2v1h-2zM17 18h6v1h-6zM24 18h2v1h-2zM10 19h1v1h-1zM13 19h2v1h-2zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h2v1h-2zM2 20h7v1h-7zM10 20h1v1h-1zM12 20h3v1h-3zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h2v1h-2zM14 21h2v1h-2zM17 21h2v1h-2zM22 21h1v1h-1zM26 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h3v1h-3zM14 22h1v1h-1zM16 22h7v1h-7zM2 23h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h3v1h-3zM19 23h2v1h-2zM25 23h2v1h-2zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM12 24h2v1h-2zM15 24h1v1h-1zM17 24h3v1h-3zM22 24h5v1h-5zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM16 25h2v1h-2zM21 25h2v1h-2zM24 25h3v1h-3zM2 26h7v1h-7zM10 26h2v1h-2zM14 26h1v1h-1zM18 26h2v1h-2zM23 26h1v1h-1zM26 26h1v1h-1z"/></svg></div>
-          <p class="spec-id"><span>FE-2026-001</span><span>franzescuzar.com</span></p>
+          <svg class="scanner" viewBox="0 0 160 130" aria-hidden="true">
+            <path class="sc-body" d="M78 48h32l30 82h-36z"/>
+            <path class="sc-trig" d="M64 50h11l4 19c-8 2-14-6-15-19z"/>
+            <rect class="sc-body" x="14" y="14" width="110" height="40" rx="16"/>
+            <rect class="sc-top" x="30" y="18" width="78" height="6" rx="3"/>
+            <rect class="sc-bezel" x="6" y="18" width="16" height="32" rx="5"/>
+            <rect class="sc-win" x="9" y="22" width="8" height="24" rx="3"/>
+            <circle class="sc-led" cx="104" cy="38" r="3.5"/>
+            <path class="sc-hand" d="M118 56C104 51 86 53 80 58Q69 66 84 72Q74 80 89 87Q79 95 94 102Q84 110 99 117L102 130H160L150 92C145 72 133 60 118 56Z"/>
+            <path class="sc-crease" d="M84 72l13-3M89 87l13-3M94 102l13-3"/>
+            <path class="sc-thumb" d="M128 70C118 58 102 52 93 53C87 55 89 62 96 62C106 62 115 67 121 75Z"/>
+          </svg>
         </div>
       </aside>
       </div>
@@ -575,13 +609,13 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
             <li><span class="k">Learning</span><span><b>Interactive 3D on the web</b><small>The tech behind Campus Walk, and how to make tools that teach by letting you explore.</small></span></li>
             <li><span class="k">Off the clock</span><span><b>Riding the F900R</b><small>Around New Orleans when the weather allows. Cycling and boxing when it doesn't.</small></span></li>
           </ul>
-        </div>
-        <div>
-          <p class="label" style="margin-bottom:14px">Log</p>
+          <p class="label now-log-label">Log</p>
           <ol class="now-list">
             <li><span class="k"><time datetime="2026-12-01">Dec 2026</time></span><span>Launched franzescuzar.com, one home for everything I build.</span></li>
             <li><span class="k"><time datetime="2026-11">Nov 2026</time></span><span>Learn Microbes passed about 1,300 visitors in a month.</span></li>
           </ol>
+        </div>
+        <div class="now-clip">
           <figure class="desk-clip">
             <video class="demo" muted loop playsinline preload="none" poster="media/desk-poster.jpg" width="540" height="960" aria-label="Franz typing at his desk at night, with code and a site map on his monitors"><source src="media/desk.mp4" type="video/mp4"></video>
             <figcaption class="label">At the desk, most nights</figcaption>
@@ -871,7 +905,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 
 <script>
 (function () {
-  // Specimen lookup: after the first laser pass, the values fill in one by one.
+  // Specimen lookup: after the scanner beeps on the QR code, the values fill in one by one.
   var spec = document.querySelector('.portrait-stack .specimen');
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!spec || still) return;
@@ -879,7 +913,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   var dds = spec.querySelectorAll('dd'), st = spec.querySelector('.spec-status');
   // Timeline, like a real result: received, then in process, values verified one at a time, then final.
   st.textContent = 'PENDING';
-  setTimeout(function () { st.textContent = 'IN PROCESS'; st.classList.add('working'); }, 2100);
+  setTimeout(function () { st.textContent = 'IN PROCESS'; st.classList.add('working'); }, 2600);
   dds.forEach(function (d, i) { setTimeout(function () { d.classList.add('in'); }, 3300 + i * 750); });
   setTimeout(function () { st.classList.remove('working'); st.textContent = st.dataset.done; spec.classList.add('resulted'); }, 3300 + dds.length * 750 + 600);
 })();
