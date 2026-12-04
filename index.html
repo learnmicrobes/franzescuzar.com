@@ -142,7 +142,8 @@ nav.links a:hover { color: var(--ink); }
 
 /* Specimen label */
 .portrait-stack { position: relative; }
-.portrait-stack .specimen { max-width: 400px; margin-left: auto; font-size: 0.8rem; transform: rotate(1.5deg); box-shadow: 0 14px 36px rgba(0, 0, 0, .14); }
+.hero { overflow-x: clip; }
+.portrait-stack .specimen { max-width: 330px; margin-left: auto; font-size: 0.8rem; transform: rotate(1.5deg); box-shadow: 0 14px 36px rgba(0, 0, 0, .14); }
 .specimen {
   background: var(--surface); border: 1.5px solid var(--ink); border-radius: 6px;
   font-family: var(--font-mono); font-size: 0.8rem; position: relative; overflow: hidden;
@@ -152,11 +153,21 @@ nav.links a:hover { color: var(--ink); }
 .specimen dl { margin: 0; padding: 14px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
 .specimen dt { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; padding-top: 2px; }
 .specimen dd { margin: 0; }
-.spec-foot { display: flex; align-items: flex-end; gap: 14px; margin: 0 14px 14px; }
+.spec-foot { display: flex; align-items: flex-end; gap: 14px; margin: 0 14px 14px; position: relative; }
+.scanner { position: absolute; left: 0; top: 0; width: 280px; z-index: 2; height: auto; opacity: 0; pointer-events: none; transform-origin: 80% 90%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.sc-body, .sc-grip { fill: #2a2a2a; }
+.sc-top { fill: #3d3d3d; }
+.sc-trig, .sc-bezel { fill: #161616; }
+.sc-win { fill: #c9302c; }
+.sc-led { fill: #555; }
+/* Nitrile glove */
+.sc-hand, .sc-thumb { fill: #7886c9; stroke: #56649f; stroke-width: 1.4; stroke-linejoin: round; }
+.sc-thumb { fill: #8592d2; }
+.sc-crease { fill: none; stroke: #56649f; stroke-width: 1.4; stroke-linecap: round; }
+/* Blue lab coat cuff */
+.sc-sleeve { fill: #4a78b0; stroke: #3a6396; stroke-width: 1.4; stroke-linejoin: round; }
 .barcode.qr { width: 84px; height: 84px; flex: none; border-radius: 4px; overflow: visible; }
 .qr-code { display: block; width: 100%; height: 100%; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
-.spec-id { margin: 0; display: grid; gap: 2px; font-size: 0.68rem; letter-spacing: 0.06em; color: var(--muted); }
-.spec-id span:first-child { color: var(--ink); }
 .specimen .stain { position: absolute; right: -28px; top: 46px; width: 90px; height: 90px; border-radius: 50%; background: var(--accent); opacity: .08; }
 
 /* Sections */
@@ -197,7 +208,13 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .visit:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 /* Now */
-.now-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+.now-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; }
+.now-log-label { margin: 36px 0 14px; }
+/* On wide screens the desk clip fills the right column and ends level with the Log */
+.now-grid { align-items: start; }
+.now-clip { position: relative; align-self: stretch; }
+.now-clip .desk-clip { position: absolute; inset: 0; margin: 0; max-width: none; display: flex; flex-direction: column; }
+.now-clip .desk-clip video { flex: 1; min-height: 0; height: 0; aspect-ratio: auto; }
 .now-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .now-list li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .now-list li:first-child { border-top: 1px solid var(--line); }
@@ -329,14 +346,21 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 /* Motion: light, lab-flavored, all disabled under reduced motion */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes settle { from { opacity: 0; transform: translate(10px, 18px) rotate(4deg); } to { opacity: 1; } }
-@keyframes scan { 0% { transform: translateY(0); opacity: 0; } 4% { opacity: 1; } 15% { transform: translateY(82px); } 26% { transform: translateY(0); } 30% { opacity: 1; } 34%, 100% { transform: translateY(0); opacity: 0; } }
+@keyframes scan { 0%, 9% { transform: translateY(20px); opacity: 0; } 10% { opacity: 1; } 12.5% { transform: translateY(62px); } 15% { transform: translateY(20px); opacity: 1; } 16%, 100% { transform: translateY(20px); opacity: 0; } }
+/* A handheld scanner comes in, aims at the QR code, beeps, and goes back to the bench */
+@keyframes scanner { 0% { opacity: 0; transform: translate(160px, 150px) rotate(16deg); } 3% { opacity: 1; } 8%, 18% { opacity: 1; transform: none; } 25% { opacity: 1; transform: translate(160px, 150px) rotate(16deg); } 27%, 100% { opacity: 0; transform: translate(160px, 150px) rotate(16deg); } }
+@keyframes led { 0%, 15% { fill: #555; } 15.5%, 19% { fill: #3ddc84; } 20%, 100% { fill: #555; } }
+@keyframes beep { 0%, 15% { box-shadow: 0 0 0 1px var(--line); } 15.5% { box-shadow: 0 0 0 3px #3ddc84; } 19%, 100% { box-shadow: 0 0 0 1px var(--line); } }
+.js-scan .scanner { animation: scanner 12s .6s cubic-bezier(.3,.7,.3,1) 1 both; }
+.js-scan .sc-led { animation: led 12s .6s 1 both; }
+.js-scan .qr-code { animation: beep 12s .6s 1 both; }
 .hero .label, .hero h1, .hero .lede, .hero .cta-row { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
 .hero h1 { animation-delay: .08s; }
 .hero .lede { animation-delay: .18s; }
 .hero .cta-row { animation-delay: .28s; }
 .portrait-stack .specimen { animation: settle .9s .3s cubic-bezier(.2,.8,.2,1) both; }
 .barcode { position: relative; }
-.barcode::after { content: ""; position: absolute; top: 0; left: -8px; width: calc(100% + 16px); height: 2px; border-radius: 2px; background: #ff3b3b; box-shadow: 0 0 6px 1px rgba(255, 59, 59, .8), 0 0 18px rgba(255, 59, 59, .45); opacity: 0; animation: scan 4.5s 1.3s ease-in-out infinite; }
+.barcode::after { content: ""; position: absolute; top: 0; left: -8px; width: calc(100% + 16px); height: 2px; border-radius: 2px; background: #ff3b3b; box-shadow: 0 0 6px 1px rgba(255, 59, 59, .8), 0 0 18px rgba(255, 59, 59, .45); opacity: 0; animation: scan 12s .6s ease-in-out 1 both; }
 .project { position: relative; border-color: var(--accent); transition: box-shadow .25s ease; }
 .project:hover { box-shadow: 0 0 0 1px var(--accent); }
 /* The Visit link covers the whole card, so anywhere on the card opens the site */
@@ -352,11 +376,14 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 @media (prefers-reduced-motion: reduce) { .reveal-pending { opacity: 1; transform: none; } }
 
 @media (max-width: 820px) {
+  .now-clip .desk-clip { position: static; }
+  .now-clip .desk-clip video { flex: none; height: auto; aspect-ratio: 4 / 5; }
   .hero .wrap, .now-grid, .contact { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .project { grid-template-columns: minmax(0, 1fr); }
   .project .art { min-height: 200px; }
   .project .art.photo-art { min-height: 0; padding: 20px 20px 0; background: transparent; }
-  .portrait-stack .specimen { margin: 0; max-width: none; transform: none; }
+  .portrait-stack .specimen { margin: 0; max-width: 290px; transform: none; }
+  .scanner { width: 230px; }
   .project .body { padding: 24px 22px; }
   .hero { padding-block: 24px 48px; }
   .hero .lede { font-size: 1.08rem; margin-top: 18px; }
@@ -417,7 +444,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   <div class="hero">
     <div class="wrap">
       <div>
-        <p class="label">Franz Escuzar · Clinical laboratory scientist, New Orleans</p>
+        <p class="label">Clinical laboratory scientist, New Orleans</p>
         <h1>I work in the lab. I build on <em>the web.</em></h1>
         <p class="lede">By day I run the tests behind diagnoses. The rest of the time I build interactive tools that make hard subjects easier to learn and real places easier to explore.</p>
         <div class="cta-row">
@@ -439,9 +466,22 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
         </dl>
         <div class="spec-foot">
           <div class="barcode qr" id="barcode"><svg class="qr-code" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><rect width="29" height="29" fill="#fff"/><path fill="#111" d="M2 2h7v1h-7zM10 2h2v1h-2zM13 2h2v1h-2zM20 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h2v1h-2zM14 4h2v1h-2zM17 4h1v1h-1zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM20 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h2v1h-2zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM13 7h2v1h-2zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h7v1h-7zM11 9h1v1h-1zM14 9h2v1h-2zM17 9h1v1h-1zM2 10h1v1h-1zM5 10h7v1h-7zM13 10h2v1h-2zM16 10h4v1h-4zM22 10h1v1h-1zM24 10h3v1h-3zM2 11h1v1h-1zM6 11h2v1h-2zM10 11h1v1h-1zM12 11h3v1h-3zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h5v1h-5zM2 12h4v1h-4zM7 12h3v1h-3zM12 12h1v1h-1zM14 12h7v1h-7zM23 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM6 13h2v1h-2zM9 13h3v1h-3zM17 13h3v1h-3zM21 13h1v1h-1zM23 13h4v1h-4zM3 14h6v1h-6zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h2v1h-2zM20 14h2v1h-2zM26 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM16 15h3v1h-3zM22 15h1v1h-1zM25 15h1v1h-1zM2 16h3v1h-3zM6 16h3v1h-3zM10 16h5v1h-5zM16 16h2v1h-2zM20 16h1v1h-1zM22 16h5v1h-5zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM19 17h3v1h-3zM23 17h2v1h-2zM26 17h1v1h-1zM2 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h2v1h-2zM17 18h6v1h-6zM24 18h2v1h-2zM10 19h1v1h-1zM13 19h2v1h-2zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h2v1h-2zM2 20h7v1h-7zM10 20h1v1h-1zM12 20h3v1h-3zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h2v1h-2zM14 21h2v1h-2zM17 21h2v1h-2zM22 21h1v1h-1zM26 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h3v1h-3zM14 22h1v1h-1zM16 22h7v1h-7zM2 23h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h3v1h-3zM19 23h2v1h-2zM25 23h2v1h-2zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM12 24h2v1h-2zM15 24h1v1h-1zM17 24h3v1h-3zM22 24h5v1h-5zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM16 25h2v1h-2zM21 25h2v1h-2zM24 25h3v1h-3zM2 26h7v1h-7zM10 26h2v1h-2zM14 26h1v1h-1zM18 26h2v1h-2zM23 26h1v1h-1zM26 26h1v1h-1z"/></svg></div>
-          <p class="spec-id"><span>FE-2026-001</span><span>franzescuzar.com</span></p>
         </div>
       </aside>
+        <svg class="scanner" viewBox="0 0 300 260" aria-hidden="true">
+          <path class="sc-body" d="M116 74h46l34 130h-48z"/>
+          <path class="sc-trig" d="M98 78h16l6 28c-12 3-20-9-22-28z"/>
+          <rect class="sc-body" x="14" y="26" width="172" height="56" rx="24"/>
+          <rect class="sc-top" x="36" y="32" width="122" height="8" rx="4"/>
+          <rect class="sc-bezel" x="4" y="32" width="22" height="44" rx="7"/>
+          <rect class="sc-win" x="8" y="38" width="11" height="32" rx="4"/>
+          <circle class="sc-led" cx="160" cy="58" r="4.5"/>
+          <path class="sc-sleeve" d="M150 226L284 184L300 260H166Z"/>
+          <path class="sc-hand" d="M212 86C184 77 146 77 122 82Q94 94 124 108Q100 120 130 134Q108 146 136 158Q116 170 142 182L150 200L164 236L292 196L286 170C280 136 254 100 212 86Z"/>
+          <path class="sc-crease" d="M124 108c8 1 15-1 20-4M130 134c8 1 15-1 20-4M136 158c8 1 15-1 20-4M142 182c7 1 13-1 18-4"/>
+          <path class="sc-crease" d="M250 182c10-3 22-8 34-14"/>
+          <path class="sc-thumb" d="M226 120C208 98 178 86 152 85C138 87 138 101 152 103C176 104 196 116 210 134Z"/>
+        </svg>
       </div>
     </div>
   </div>
@@ -455,7 +495,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
       <div class="projects">
         <article class="project">
           <div class="art photo-art">
-            <div class="clip"><video class="demo" muted loop playsinline preload="none" poster="media/learnmicrobes-poster.jpg" width="960" height="720" aria-label="Screen recording of Learn Microbes: identifying an organism from biochemical tests, working a clinical case study, opening a Visual Atlas bench card, and answering a review question">
+            <div class="clip"><video class="demo" muted loop playsinline preload="none" poster="media/learnmicrobes-poster.jpg" width="960" height="720" aria-label="Screen recording of Learn Microbes: Visual Atlas photos of a malaria blood smear, Aspergillus, Cryptococcus in India ink and a Schistosoma egg, then a clinical case with a Gram stain question">
               <source src="media/learnmicrobes.webm" type="video/webm">
               <source src="media/learnmicrobes.mp4" type="video/mp4">
             </video></div>
@@ -478,7 +518,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 
         <article class="project">
           <div class="art photo-art">
-            <div class="clip"><video class="demo" muted loop playsinline preload="none" poster="media/campuswalk-poster.jpg" width="960" height="720" aria-label="Screen recording of Campus Walk: the camera flies over the 3D LSU campus, past Memorial Tower and Tiger Stadium">
+            <div class="clip"><video class="demo" muted loop playsinline preload="none" poster="media/campuswalk-poster.jpg" width="960" height="720" aria-label="Screen recording of Campus Walk: the camera flies over the 3D LSU campus and Tiger Stadium, then Mike the Tiger in his habitat, then a player riding the tiger across campus">
               <source src="media/campuswalk.webm" type="video/webm">
               <source src="media/campuswalk.mp4" type="video/mp4">
             </video></div>
@@ -575,13 +615,13 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
             <li><span class="k">Learning</span><span><b>Interactive 3D on the web</b><small>The tech behind Campus Walk, and how to make tools that teach by letting you explore.</small></span></li>
             <li><span class="k">Off the clock</span><span><b>Riding the F900R</b><small>Around New Orleans when the weather allows. Cycling and boxing when it doesn't.</small></span></li>
           </ul>
-        </div>
-        <div>
-          <p class="label" style="margin-bottom:14px">Log</p>
+          <p class="label now-log-label">Log</p>
           <ol class="now-list">
             <li><span class="k"><time datetime="2026-12-01">Dec 2026</time></span><span>Launched franzescuzar.com, one home for everything I build.</span></li>
             <li><span class="k"><time datetime="2026-11">Nov 2026</time></span><span>Learn Microbes passed about 1,300 visitors in a month.</span></li>
           </ol>
+        </div>
+        <div class="now-clip">
           <figure class="desk-clip">
             <video class="demo" muted loop playsinline preload="none" poster="media/desk-poster.jpg" width="540" height="960" aria-label="Franz typing at his desk at night, with code and a site map on his monitors"><source src="media/desk.mp4" type="video/mp4"></video>
             <figcaption class="label">At the desk, most nights</figcaption>
@@ -871,15 +911,24 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 
 <script>
 (function () {
-  // Specimen lookup: after the first laser pass, the values fill in one by one.
+  // Specimen lookup: after the scanner beeps on the QR code, the values fill in one by one.
   var spec = document.querySelector('.portrait-stack .specimen');
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!spec || still) return;
   document.documentElement.classList.add('js-scan');
   var dds = spec.querySelectorAll('dd'), st = spec.querySelector('.spec-status');
+  // Line the scanner's window up with the QR code on the label.
+  var sc = document.querySelector('.portrait-stack .scanner'), qr = spec.querySelector('.qr-code');
+  function aim() {
+    if (!sc || !qr) return;
+    var box = sc.parentNode.getBoundingClientRect(), q = qr.getBoundingClientRect(), k = sc.getBoundingClientRect().width / 300;
+    sc.style.left = (q.right - box.left + 4) + 'px';
+    sc.style.top = (q.top + q.height / 2 - box.top - 54 * k) + 'px';
+  }
+  aim(); setTimeout(aim, 1250); window.addEventListener('resize', aim);
   // Timeline, like a real result: received, then in process, values verified one at a time, then final.
   st.textContent = 'PENDING';
-  setTimeout(function () { st.textContent = 'IN PROCESS'; st.classList.add('working'); }, 2100);
+  setTimeout(function () { st.textContent = 'IN PROCESS'; st.classList.add('working'); }, 2600);
   dds.forEach(function (d, i) { setTimeout(function () { d.classList.add('in'); }, 3300 + i * 750); });
   setTimeout(function () { st.classList.remove('working'); st.textContent = st.dataset.done; spec.classList.add('resulted'); }, 3300 + dds.length * 750 + 600);
 })();
