@@ -142,7 +142,8 @@ nav.links a:hover { color: var(--ink); }
 
 /* Specimen label */
 .portrait-stack { position: relative; }
-.portrait-stack .specimen { max-width: 400px; margin-left: auto; font-size: 0.8rem; transform: rotate(1.5deg); box-shadow: 0 14px 36px rgba(0, 0, 0, .14); }
+.hero { overflow-x: clip; }
+.portrait-stack .specimen { max-width: 330px; margin-left: auto; font-size: 0.8rem; transform: rotate(1.5deg); box-shadow: 0 14px 36px rgba(0, 0, 0, .14); }
 .specimen {
   background: var(--surface); border: 1.5px solid var(--ink); border-radius: 6px;
   font-family: var(--font-mono); font-size: 0.8rem; position: relative; overflow: hidden;
@@ -153,16 +154,18 @@ nav.links a:hover { color: var(--ink); }
 .specimen dt { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; padding-top: 2px; }
 .specimen dd { margin: 0; }
 .spec-foot { display: flex; align-items: flex-end; gap: 14px; margin: 0 14px 14px; position: relative; }
-.scanner { position: absolute; left: 90px; top: 10px; width: 150px; height: auto; opacity: 0; pointer-events: none; transform-origin: 80% 90%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.scanner { position: absolute; left: 0; top: 0; width: 280px; z-index: 2; height: auto; opacity: 0; pointer-events: none; transform-origin: 80% 90%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
 .sc-body, .sc-grip { fill: #2a2a2a; }
 .sc-top { fill: #3d3d3d; }
 .sc-trig, .sc-bezel { fill: #161616; }
 .sc-win { fill: #c9302c; }
 .sc-led { fill: #555; }
 /* Nitrile glove */
-.sc-hand, .sc-thumb { fill: #7886c9; stroke: #5b69ad; stroke-width: 1.2; stroke-linejoin: round; }
-.sc-thumb { fill: #8693d3; }
-.sc-crease { fill: none; stroke: #5b69ad; stroke-width: 1.2; stroke-linecap: round; }
+.sc-hand, .sc-thumb { fill: #7886c9; stroke: #56649f; stroke-width: 1.4; stroke-linejoin: round; }
+.sc-thumb { fill: #8592d2; }
+.sc-crease { fill: none; stroke: #56649f; stroke-width: 1.4; stroke-linecap: round; }
+/* Blue lab coat cuff */
+.sc-sleeve { fill: #4a78b0; stroke: #3a6396; stroke-width: 1.4; stroke-linejoin: round; }
 .barcode.qr { width: 84px; height: 84px; flex: none; border-radius: 4px; overflow: visible; }
 .qr-code { display: block; width: 100%; height: 100%; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
 .specimen .stain { position: absolute; right: -28px; top: 46px; width: 90px; height: 90px; border-radius: 50%; background: var(--accent); opacity: .08; }
@@ -345,7 +348,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 @keyframes settle { from { opacity: 0; transform: translate(10px, 18px) rotate(4deg); } to { opacity: 1; } }
 @keyframes scan { 0%, 9% { transform: translateY(20px); opacity: 0; } 10% { opacity: 1; } 12.5% { transform: translateY(62px); } 15% { transform: translateY(20px); opacity: 1; } 16%, 100% { transform: translateY(20px); opacity: 0; } }
 /* A handheld scanner comes in, aims at the QR code, beeps, and goes back to the bench */
-@keyframes scanner { 0% { opacity: 0; transform: translate(70px, 70px) rotate(14deg); } 3% { opacity: 1; } 8%, 18% { opacity: 1; transform: none; } 25% { opacity: 1; transform: translate(70px, 70px) rotate(14deg); } 27%, 100% { opacity: 0; transform: translate(70px, 70px) rotate(14deg); } }
+@keyframes scanner { 0% { opacity: 0; transform: translate(160px, 150px) rotate(16deg); } 3% { opacity: 1; } 8%, 18% { opacity: 1; transform: none; } 25% { opacity: 1; transform: translate(160px, 150px) rotate(16deg); } 27%, 100% { opacity: 0; transform: translate(160px, 150px) rotate(16deg); } }
 @keyframes led { 0%, 15% { fill: #555; } 15.5%, 19% { fill: #3ddc84; } 20%, 100% { fill: #555; } }
 @keyframes beep { 0%, 15% { box-shadow: 0 0 0 1px var(--line); } 15.5% { box-shadow: 0 0 0 3px #3ddc84; } 19%, 100% { box-shadow: 0 0 0 1px var(--line); } }
 .js-scan .scanner { animation: scanner 12s .6s cubic-bezier(.3,.7,.3,1) infinite; }
@@ -379,7 +382,8 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   .project { grid-template-columns: minmax(0, 1fr); }
   .project .art { min-height: 200px; }
   .project .art.photo-art { min-height: 0; padding: 20px 20px 0; background: transparent; }
-  .portrait-stack .specimen { margin: 0; max-width: none; transform: none; }
+  .portrait-stack .specimen { margin: 0; max-width: 290px; transform: none; }
+  .scanner { width: 230px; }
   .project .body { padding: 24px 22px; }
   .hero { padding-block: 24px 48px; }
   .hero .lede { font-size: 1.08rem; margin-top: 18px; }
@@ -462,20 +466,22 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
         </dl>
         <div class="spec-foot">
           <div class="barcode qr" id="barcode"><svg class="qr-code" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><rect width="29" height="29" fill="#fff"/><path fill="#111" d="M2 2h7v1h-7zM10 2h2v1h-2zM13 2h2v1h-2zM20 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h2v1h-2zM14 4h2v1h-2zM17 4h1v1h-1zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM20 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h2v1h-2zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM13 7h2v1h-2zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h7v1h-7zM11 9h1v1h-1zM14 9h2v1h-2zM17 9h1v1h-1zM2 10h1v1h-1zM5 10h7v1h-7zM13 10h2v1h-2zM16 10h4v1h-4zM22 10h1v1h-1zM24 10h3v1h-3zM2 11h1v1h-1zM6 11h2v1h-2zM10 11h1v1h-1zM12 11h3v1h-3zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h5v1h-5zM2 12h4v1h-4zM7 12h3v1h-3zM12 12h1v1h-1zM14 12h7v1h-7zM23 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM6 13h2v1h-2zM9 13h3v1h-3zM17 13h3v1h-3zM21 13h1v1h-1zM23 13h4v1h-4zM3 14h6v1h-6zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h2v1h-2zM20 14h2v1h-2zM26 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM16 15h3v1h-3zM22 15h1v1h-1zM25 15h1v1h-1zM2 16h3v1h-3zM6 16h3v1h-3zM10 16h5v1h-5zM16 16h2v1h-2zM20 16h1v1h-1zM22 16h5v1h-5zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM19 17h3v1h-3zM23 17h2v1h-2zM26 17h1v1h-1zM2 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h2v1h-2zM17 18h6v1h-6zM24 18h2v1h-2zM10 19h1v1h-1zM13 19h2v1h-2zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h2v1h-2zM2 20h7v1h-7zM10 20h1v1h-1zM12 20h3v1h-3zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h2v1h-2zM14 21h2v1h-2zM17 21h2v1h-2zM22 21h1v1h-1zM26 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h3v1h-3zM14 22h1v1h-1zM16 22h7v1h-7zM2 23h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h3v1h-3zM19 23h2v1h-2zM25 23h2v1h-2zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM12 24h2v1h-2zM15 24h1v1h-1zM17 24h3v1h-3zM22 24h5v1h-5zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM16 25h2v1h-2zM21 25h2v1h-2zM24 25h3v1h-3zM2 26h7v1h-7zM10 26h2v1h-2zM14 26h1v1h-1zM18 26h2v1h-2zM23 26h1v1h-1zM26 26h1v1h-1z"/></svg></div>
-          <svg class="scanner" viewBox="0 0 160 130" aria-hidden="true">
-            <path class="sc-body" d="M78 48h32l30 82h-36z"/>
-            <path class="sc-trig" d="M64 50h11l4 19c-8 2-14-6-15-19z"/>
-            <rect class="sc-body" x="14" y="14" width="110" height="40" rx="16"/>
-            <rect class="sc-top" x="30" y="18" width="78" height="6" rx="3"/>
-            <rect class="sc-bezel" x="6" y="18" width="16" height="32" rx="5"/>
-            <rect class="sc-win" x="9" y="22" width="8" height="24" rx="3"/>
-            <circle class="sc-led" cx="104" cy="38" r="3.5"/>
-            <path class="sc-hand" d="M118 56C104 51 86 53 80 58Q69 66 84 72Q74 80 89 87Q79 95 94 102Q84 110 99 117L102 130H160L150 92C145 72 133 60 118 56Z"/>
-            <path class="sc-crease" d="M84 72l13-3M89 87l13-3M94 102l13-3"/>
-            <path class="sc-thumb" d="M128 70C118 58 102 52 93 53C87 55 89 62 96 62C106 62 115 67 121 75Z"/>
-          </svg>
         </div>
       </aside>
+        <svg class="scanner" viewBox="0 0 300 260" aria-hidden="true">
+          <path class="sc-body" d="M116 74h46l34 130h-48z"/>
+          <path class="sc-trig" d="M98 78h16l6 28c-12 3-20-9-22-28z"/>
+          <rect class="sc-body" x="14" y="26" width="172" height="56" rx="24"/>
+          <rect class="sc-top" x="36" y="32" width="122" height="8" rx="4"/>
+          <rect class="sc-bezel" x="4" y="32" width="22" height="44" rx="7"/>
+          <rect class="sc-win" x="8" y="38" width="11" height="32" rx="4"/>
+          <circle class="sc-led" cx="160" cy="58" r="4.5"/>
+          <path class="sc-sleeve" d="M150 226L284 184L300 260H166Z"/>
+          <path class="sc-hand" d="M212 86C184 77 146 77 122 82Q94 94 124 108Q100 120 130 134Q108 146 136 158Q116 170 142 182L150 200L164 236L292 196L286 170C280 136 254 100 212 86Z"/>
+          <path class="sc-crease" d="M124 108c8 1 15-1 20-4M130 134c8 1 15-1 20-4M136 158c8 1 15-1 20-4M142 182c7 1 13-1 18-4"/>
+          <path class="sc-crease" d="M250 182c10-3 22-8 34-14"/>
+          <path class="sc-thumb" d="M226 120C208 98 178 86 152 85C138 87 138 101 152 103C176 104 196 116 210 134Z"/>
+        </svg>
       </div>
     </div>
   </div>
@@ -911,6 +917,15 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   if (!spec || still) return;
   document.documentElement.classList.add('js-scan');
   var dds = spec.querySelectorAll('dd'), st = spec.querySelector('.spec-status');
+  // Line the scanner's window up with the QR code on the label.
+  var sc = document.querySelector('.portrait-stack .scanner'), qr = spec.querySelector('.qr-code');
+  function aim() {
+    if (!sc || !qr) return;
+    var box = sc.parentNode.getBoundingClientRect(), q = qr.getBoundingClientRect(), k = sc.getBoundingClientRect().width / 300;
+    sc.style.left = (q.right - box.left + 4) + 'px';
+    sc.style.top = (q.top + q.height / 2 - box.top - 54 * k) + 'px';
+  }
+  aim(); setTimeout(aim, 1250); window.addEventListener('resize', aim);
   // Timeline, like a real result: received, then in process, values verified one at a time, then final.
   st.textContent = 'PENDING';
   setTimeout(function () { st.textContent = 'IN PROCESS'; st.classList.add('working'); }, 2600);
