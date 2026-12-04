@@ -351,16 +351,16 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 @keyframes scanner { 0% { opacity: 0; transform: translate(160px, 150px) rotate(16deg); } 3% { opacity: 1; } 8%, 18% { opacity: 1; transform: none; } 25% { opacity: 1; transform: translate(160px, 150px) rotate(16deg); } 27%, 100% { opacity: 0; transform: translate(160px, 150px) rotate(16deg); } }
 @keyframes led { 0%, 15% { fill: #555; } 15.5%, 19% { fill: #3ddc84; } 20%, 100% { fill: #555; } }
 @keyframes beep { 0%, 15% { box-shadow: 0 0 0 1px var(--line); } 15.5% { box-shadow: 0 0 0 3px #3ddc84; } 19%, 100% { box-shadow: 0 0 0 1px var(--line); } }
-.js-scan .scanner { animation: scanner 12s .6s cubic-bezier(.3,.7,.3,1) infinite; }
-.js-scan .sc-led { animation: led 12s .6s infinite; }
-.js-scan .qr-code { animation: beep 12s .6s infinite; }
+.js-scan .scanner { animation: scanner 12s .6s cubic-bezier(.3,.7,.3,1) 1 both; }
+.js-scan .sc-led { animation: led 12s .6s 1 both; }
+.js-scan .qr-code { animation: beep 12s .6s 1 both; }
 .hero .label, .hero h1, .hero .lede, .hero .cta-row { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
 .hero h1 { animation-delay: .08s; }
 .hero .lede { animation-delay: .18s; }
 .hero .cta-row { animation-delay: .28s; }
 .portrait-stack .specimen { animation: settle .9s .3s cubic-bezier(.2,.8,.2,1) both; }
 .barcode { position: relative; }
-.barcode::after { content: ""; position: absolute; top: 0; left: -8px; width: calc(100% + 16px); height: 2px; border-radius: 2px; background: #ff3b3b; box-shadow: 0 0 6px 1px rgba(255, 59, 59, .8), 0 0 18px rgba(255, 59, 59, .45); opacity: 0; animation: scan 12s .6s ease-in-out infinite; }
+.barcode::after { content: ""; position: absolute; top: 0; left: -8px; width: calc(100% + 16px); height: 2px; border-radius: 2px; background: #ff3b3b; box-shadow: 0 0 6px 1px rgba(255, 59, 59, .8), 0 0 18px rgba(255, 59, 59, .45); opacity: 0; animation: scan 12s .6s ease-in-out 1 both; }
 .project { position: relative; border-color: var(--accent); transition: box-shadow .25s ease; }
 .project:hover { box-shadow: 0 0 0 1px var(--accent); }
 /* The Visit link covers the whole card, so anywhere on the card opens the site */
@@ -444,7 +444,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   <div class="hero">
     <div class="wrap">
       <div>
-        <p class="label">Franz Escuzar · Clinical laboratory scientist, New Orleans</p>
+        <p class="label">Clinical laboratory scientist, New Orleans</p>
         <h1>I work in the lab. I build on <em>the web.</em></h1>
         <p class="lede">By day I run the tests behind diagnoses. The rest of the time I build interactive tools that make hard subjects easier to learn and real places easier to explore.</p>
         <div class="cta-row">
