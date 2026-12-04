@@ -152,8 +152,11 @@ nav.links a:hover { color: var(--ink); }
 .specimen dl { margin: 0; padding: 14px; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
 .specimen dt { color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.7rem; padding-top: 2px; }
 .specimen dd { margin: 0; }
-.barcode { height: 38px; margin: 0 14px 14px; display: flex; gap: 2px; align-items: stretch; }
-.barcode i { background: var(--ink); display: block; }
+.spec-foot { display: flex; align-items: flex-end; gap: 14px; margin: 0 14px 14px; }
+.barcode.qr { width: 84px; height: 84px; flex: none; border-radius: 4px; overflow: visible; }
+.qr-code { display: block; width: 100%; height: 100%; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); }
+.spec-id { margin: 0; display: grid; gap: 2px; font-size: 0.68rem; letter-spacing: 0.06em; color: var(--muted); }
+.spec-id span:first-child { color: var(--ink); }
 .specimen .stain { position: absolute; right: -28px; top: 46px; width: 90px; height: 90px; border-radius: 50%; background: var(--accent); opacity: .08; }
 
 /* Sections */
@@ -200,7 +203,7 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .now-list li:first-child { border-top: 1px solid var(--line); }
 .now-list .k { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
 .desk-clip { margin: 28px 0 0; max-width: 360px; }
-.desk-clip video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--accent-soft); }
+.desk-clip video, .desk-clip img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--accent-soft); }
 .desk-clip figcaption { margin-top: 10px; }
 .now-intro { font-size: 1.12rem; color: var(--muted); max-width: 30em; }
 .now-intro strong { color: var(--ink); font-weight: 600; }
@@ -264,22 +267,24 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .nav-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
 .nav-btn:disabled { opacity: .35; cursor: default; }
 .nav-btn svg { width: 18px; height: 18px; }
-.shots { position: relative; width: 100%; max-width: 360px; aspect-ratio: 4 / 5; margin: 22px 0 0; touch-action: pan-y; outline: none; }
+.shots { position: relative; width: 100%; max-width: 360px; aspect-ratio: 100 / 112; margin: 18px 0 0; touch-action: pan-y; outline: none; }
 .shots:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; border-radius: 14px; }
-.shots figure { position: absolute; inset: 0; margin: 0; transform-origin: 50% 90%;
-  transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .35s ease; will-change: transform; }
-.shots figure[data-k="0"] { z-index: 5; }
-.shots figure[data-k="1"] { z-index: 4; transform: translateY(-11px) rotate(1.1deg) scale(.95); transform-origin: 50% 0; }
-.shots figure[data-k="2"] { z-index: 3; transform: translateY(-21px) rotate(-1.1deg) scale(.9); transform-origin: 50% 0; }
-.shots figure[data-k="rest"] { z-index: 1; opacity: 0; transform: scale(.88); }
+/* Each photo is a card in a deck: a print with a paper edge, fanned slightly behind the top card. */
+.shots figure { position: absolute; left: 7%; top: 3%; width: 86%; aspect-ratio: 4 / 5; margin: 0; transform-origin: 50% 60%;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .35s ease; will-change: transform; }
+.shots figure[data-k="0"] { z-index: 6; transform: rotate(-.6deg); }
+.shots figure[data-k="1"] { z-index: 5; transform: translate(9px, 6px) rotate(3.6deg); }
+.shots figure[data-k="2"] { z-index: 4; transform: translate(-7px, 9px) rotate(-4deg); }
+.shots figure[data-k="3"] { z-index: 3; transform: translate(4px, 12px) rotate(1.8deg); }
+.shots figure[data-k="rest"] { z-index: 1; opacity: 0; transform: translate(0, 12px); }
 .shots figure.dragging { transition: none; }
 .shots figure.out { transition: transform .4s cubic-bezier(.4,0,.6,1), opacity .4s ease; opacity: 0; }
 .shots figure.parked { transition: none; }
-.shot-open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 14px; overflow: hidden;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, .22); -webkit-user-select: none; user-select: none; }
+.shot-open { display: block; width: 100%; height: 100%; padding: 7px; border: 2px solid var(--accent); background: #0b0b0b; cursor: pointer; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 10px 26px rgba(0, 0, 0, .16); -webkit-user-select: none; user-select: none; }
 .shots figure[data-k="0"] .shot-open:active { cursor: grabbing; }
-.shots img { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--accent-soft); pointer-events: none; -webkit-user-drag: none; }
-.shots figure:not([data-k="0"]) img { filter: brightness(.82); }
+.shots img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 7px; background: var(--accent-soft); pointer-events: none; -webkit-user-drag: none; }
+.shots figure:not([data-k="0"]) img { filter: brightness(.9); }
 .shots figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .also { margin-top: 18px; color: var(--muted); font-size: 0.98rem; }
@@ -322,14 +327,14 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 /* Motion: light, lab-flavored, all disabled under reduced motion */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes settle { from { opacity: 0; transform: translate(10px, 18px) rotate(4deg); } to { opacity: 1; } }
-@keyframes scan { 0% { transform: translateY(0); opacity: 0; } 4% { opacity: 1; } 15% { transform: translateY(38px); } 26% { transform: translateY(0); } 30% { opacity: 1; } 34%, 100% { transform: translateY(0); opacity: 0; } }
+@keyframes scan { 0% { transform: translateY(0); opacity: 0; } 4% { opacity: 1; } 15% { transform: translateY(82px); } 26% { transform: translateY(0); } 30% { opacity: 1; } 34%, 100% { transform: translateY(0); opacity: 0; } }
 .hero .label, .hero h1, .hero .lede, .hero .cta-row { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
 .hero h1 { animation-delay: .08s; }
 .hero .lede { animation-delay: .18s; }
 .hero .cta-row { animation-delay: .28s; }
 .portrait-stack .specimen { animation: settle .9s .3s cubic-bezier(.2,.8,.2,1) both; }
 .barcode { position: relative; }
-.barcode::after { content: ""; position: absolute; top: 0; left: -8px; width: calc(var(--scan-w, 180px) + 16px); height: 2px; border-radius: 2px; background: #ff3b3b; box-shadow: 0 0 6px 1px rgba(255, 59, 59, .8), 0 0 18px rgba(255, 59, 59, .45); opacity: 0; animation: scan 4.5s 1.3s ease-in-out infinite; }
+.barcode::after { content: ""; position: absolute; top: 0; left: -8px; width: calc(100% + 16px); height: 2px; border-radius: 2px; background: #ff3b3b; box-shadow: 0 0 6px 1px rgba(255, 59, 59, .8), 0 0 18px rgba(255, 59, 59, .45); opacity: 0; animation: scan 4.5s 1.3s ease-in-out infinite; }
 .project { position: relative; border-color: var(--accent); transition: box-shadow .25s ease; }
 .project:hover { box-shadow: 0 0 0 1px var(--accent); }
 /* The Visit link covers the whole card, so anywhere on the card opens the site */
@@ -430,7 +435,10 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
           <dt>Off bench</dt><dd>Motorcycles, cycling, boxing, guitar</dd>
           <dt>Result</dt><dd>2 projects live</dd>
         </dl>
-        <div class="barcode" id="barcode" aria-hidden="true"></div>
+        <div class="spec-foot">
+          <div class="barcode qr" id="barcode"><svg class="qr-code" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><rect width="29" height="29" fill="#fff"/><path fill="#111" d="M2 2h7v1h-7zM10 2h2v1h-2zM13 2h2v1h-2zM20 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h2v1h-2zM14 4h2v1h-2zM17 4h1v1h-1zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM20 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h2v1h-2zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM13 7h2v1h-2zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h7v1h-7zM11 9h1v1h-1zM14 9h2v1h-2zM17 9h1v1h-1zM2 10h1v1h-1zM5 10h7v1h-7zM13 10h2v1h-2zM16 10h4v1h-4zM22 10h1v1h-1zM24 10h3v1h-3zM2 11h1v1h-1zM6 11h2v1h-2zM10 11h1v1h-1zM12 11h3v1h-3zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h5v1h-5zM2 12h4v1h-4zM7 12h3v1h-3zM12 12h1v1h-1zM14 12h7v1h-7zM23 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM6 13h2v1h-2zM9 13h3v1h-3zM17 13h3v1h-3zM21 13h1v1h-1zM23 13h4v1h-4zM3 14h6v1h-6zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h2v1h-2zM20 14h2v1h-2zM26 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM16 15h3v1h-3zM22 15h1v1h-1zM25 15h1v1h-1zM2 16h3v1h-3zM6 16h3v1h-3zM10 16h5v1h-5zM16 16h2v1h-2zM20 16h1v1h-1zM22 16h5v1h-5zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM19 17h3v1h-3zM23 17h2v1h-2zM26 17h1v1h-1zM2 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h2v1h-2zM17 18h6v1h-6zM24 18h2v1h-2zM10 19h1v1h-1zM13 19h2v1h-2zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h2v1h-2zM2 20h7v1h-7zM10 20h1v1h-1zM12 20h3v1h-3zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h2v1h-2zM14 21h2v1h-2zM17 21h2v1h-2zM22 21h1v1h-1zM26 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h3v1h-3zM14 22h1v1h-1zM16 22h7v1h-7zM2 23h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h3v1h-3zM19 23h2v1h-2zM25 23h2v1h-2zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM12 24h2v1h-2zM15 24h1v1h-1zM17 24h3v1h-3zM22 24h5v1h-5zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM16 25h2v1h-2zM21 25h2v1h-2zM24 25h3v1h-3zM2 26h7v1h-7zM10 26h2v1h-2zM14 26h1v1h-1zM18 26h2v1h-2zM23 26h1v1h-1zM26 26h1v1h-1z"/></svg></div>
+          <p class="spec-id"><span>FE-2026-001</span><span>franzescuzar.com</span></p>
+        </div>
       </aside>
       </div>
     </div>
@@ -541,7 +549,6 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
             <figure><img src="img/boxing-600.webp" srcset="img/boxing-600.webp 600w, img/boxing-1000.webp 1000w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz throwing a punch at a heavy bag in a garage" width="600" height="750" loading="lazy" decoding="async"><figcaption>Heavy bag</figcaption></figure>
             <figure><img src="img/levee-600.webp" srcset="img/levee-600.webp 600w, img/levee-1000.webp 1000w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz in a cycling helmet crouched on a grassy levee beside a road bike and a paved bike path" width="600" height="750" loading="lazy" decoding="async"><figcaption>Levee ride</figcaption></figure>
             <figure><img src="img/track-600.webp" srcset="img/track-600.webp 600w, img/track-1000.webp 1000w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz leaning a white Kawasaki Ninja into a corner on a wet race track" width="600" height="750" loading="lazy" decoding="async"><figcaption>Track day, in the rain</figcaption></figure>
-            <figure><img src="img/lab-640.webp" srcset="img/lab-640.webp 640w, img/lab-960.webp 960w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz in a blue lab coat sitting next to an Abbott Architect analyzer" width="640" height="800" loading="lazy" decoding="async"><figcaption>At the analyzer</figcaption></figure>
             <figure><img src="img/bike-600.webp" srcset="img/bike-600.webp 600w, img/bike-1000.webp 1000w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz sitting on a red and white Yamaha XSR900 in front of a wooden fence" width="600" height="750" loading="lazy" decoding="async"><figcaption>Yamaha XSR900</figcaption></figure>
             <figure><img src="img/mtb-600.webp" srcset="img/mtb-600.webp 600w, img/mtb-1000.webp 1000w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz riding a mountain bike up a tree-lined road" width="600" height="750" loading="lazy" decoding="async"><figcaption>Climbing on the mountain bike</figcaption></figure>
             <figure><img src="img/paddock-600.webp" srcset="img/paddock-600.webp 600w, img/paddock-1000.webp 1000w" sizes="(max-width: 820px) 92vw, 360px" alt="Franz in a leather riding jacket checking a white Kawasaki Ninja 500 in the paddock" width="600" height="750" loading="lazy" decoding="async"><figcaption>Ninja 500 in the paddock</figcaption></figure>
@@ -622,14 +629,6 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   var s = 20261202;
   function rnd() { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; }
 
-  // Barcode
-  var bc = document.getElementById('barcode');
-  for (var i = 0; i < 46; i++) {
-    var bar = document.createElement('i');
-    bar.style.width = (rnd() < 0.3 ? 3 : rnd() < 0.5 ? 2 : 1) + 'px';
-    if (rnd() < 0.12) bar.style.opacity = '0';
-    bc.appendChild(bar);
-  }
 
 })();
 </script>
@@ -686,9 +685,6 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
     el.classList.add('reveal-pending');
     io.observe(el);
   });
-  // Barcode scan width (below)
-  var bc = document.getElementById('barcode');
-  if (bc && bc.lastElementChild) { var lb = bc.lastElementChild; bc.style.setProperty('--scan-w', (lb.offsetLeft - bc.firstElementChild.offsetLeft + lb.offsetWidth) + 'px'); }
 })();
 </script>
 
@@ -726,13 +722,13 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
     b.type = 'button'; b.className = 'shot-open';
     b.setAttribute('aria-label', cap.textContent + '. Next photo');
     img.parentNode.insertBefore(b, img); b.appendChild(img);
-    img.loading = i < 3 ? 'eager' : 'lazy';
+    img.loading = i < 4 ? 'eager' : 'lazy';
   });
 
   function layout() {
     figs.forEach(function (f, i) {
       var k = (i - top + n) % n;
-      f.dataset.k = k < 3 ? String(k) : 'rest';
+      f.dataset.k = k < 4 ? String(k) : 'rest';
       f.style.transform = '';
       var on = k === 0;
       f.setAttribute('aria-hidden', on ? 'false' : 'true');
@@ -740,7 +736,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
     });
     var ae = document.activeElement;
     if (ae && ae !== track && track.contains(ae)) figs[top].querySelector('.shot-open').focus({ preventScroll: true });
-    var pre = figs[(top + 3) % n].querySelector('img'); if (pre.loading === 'lazy') pre.loading = 'eager';
+    var pre = figs[(top + 4) % n].querySelector('img'); if (pre.loading === 'lazy') pre.loading = 'eager';
   }
   function go(dir, fling) {
     if (busy) return;
