@@ -256,7 +256,9 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .places-list li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.88rem; }
 .places-list img { width: 20px; height: 15px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
 .places-list span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); }
-.mail-btn { margin-top: 22px; gap: 8px; }
+.mail-btn { margin-top: 22px; gap: 8px; background: transparent; color: var(--ink); border-color: var(--accent); }
+.mail-btn svg { color: var(--accent); }
+.mail-btn:hover { background: var(--accent-soft); }
 .mail-btn svg, .socials button svg { width: 17px; height: 17px; }
 .socials button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: none; cursor: pointer; padding: 0; transition: border-color .2s, color .2s, transform .2s; }
 .socials button:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
@@ -636,7 +638,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
       <div>
         <h2>Say hello.</h2>
         <p class="copy">Need a website or web app built? I'd love to hear about it. Tell me what you have in mind and we'll figure it out together. And if you just want to talk Learn Microbes, lab life, bikes, or code, that's welcome too. I read everything that comes in.</p>
-        <a class="btn primary mail-btn" href="mailto:hello@franzescuzar.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hello@franzescuzar.com</a>
+        <a class="btn mail-btn" href="mailto:hello@franzescuzar.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hello@franzescuzar.com</a>
       </div>
       <ul class="channels">
         
