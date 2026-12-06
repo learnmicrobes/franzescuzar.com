@@ -955,7 +955,8 @@ tube.addEventListener('click', scan);
 if (!('IntersectionObserver' in window)) tube.parentElement.classList.add('revealed','ready');
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   observer = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting) && !currentScan) scan();
+    // Wait a beat after the tube shows so the scan isn't over before anyone looks
+    if (entries.some(entry => entry.isIntersecting) && !currentScan) { observer.disconnect(); setTimeout(() => { if (!currentScan) scan(); }, 1200); }
   }, {threshold:.45});
   tube.querySelector('img').decode().then(() => { if (!currentScan) observer.observe(tube); }).catch(() => {});
 }
