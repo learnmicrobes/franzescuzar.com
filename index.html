@@ -448,6 +448,13 @@ button.tube:focus-visible { outline:2px solid var(--accent); outline-offset:5px;
 
 .tube-result a{display:inline-flex;gap:.5ch;align-items:center;min-height:44px;color:inherit;text-decoration:none}.tube-result a:hover,.tube-result a:focus-visible{color:var(--ink);text-decoration:underline}.tube-result .down{visibility:hidden}.tube-study.ready .down{visibility:visible}.tube-study:not(.revealed) .tube-result{visibility:hidden}.typed{display:inline-block}@media(prefers-reduced-motion:reduce){.tube-study .tube-result,.tube-study .down{visibility:visible!important}}#work{scroll-margin-top:70px}
 .tube-result a{gap:7px}.tube-result .down{display:inline-block;flex:none}
+
+/* Hero grid: tube sits beside the headline on desktop and right under it on phones */
+.hero-text{display:contents}
+.hero .wrap{grid-template-areas:"label ." "h1 tube" "lede ." "cta .";row-gap:0;align-items:start}
+.hero .label{grid-area:label}.hero h1{grid-area:h1}.hero .lede{grid-area:lede}.hero .cta-row{grid-area:cta}
+.tube-study{grid-area:tube;align-self:center}
+@media(max-width:820px){.hero .wrap{grid-template-areas:"label" "h1" "tube" "lede" "cta";grid-template-rows:none;row-gap:0}.tube-study{margin-top:22px;margin-bottom:2px}.tube-study .tube-result{display:none}}
 </style>
 <style>body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
@@ -469,7 +476,7 @@ button.tube:focus-visible { outline:2px solid var(--accent); outline-offset:5px;
 <main id="main">
   <div class="hero">
     <div class="wrap">
-      <div>
+      <div class="hero-text">
         <p class="label">Clinical laboratory scientist, New Orleans</p>
         <h1>I work in the lab. I build on <em>the web.</em></h1>
         <p class="lede">By day I run the tests behind diagnoses. The rest of the time I build interactive tools that make hard subjects easier to learn and real places easier to explore.</p>
@@ -948,7 +955,8 @@ tube.addEventListener('click', scan);
 if (!('IntersectionObserver' in window)) tube.parentElement.classList.add('revealed','ready');
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   observer = new IntersectionObserver(entries => {
-    if (entries.some(entry => entry.isIntersecting) && !currentScan) scan();
+    // Wait a beat after the tube shows so the scan isn't over before anyone looks
+    if (entries.some(entry => entry.isIntersecting) && !currentScan) { observer.disconnect(); setTimeout(() => { if (!currentScan) scan(); }, 1200); }
   }, {threshold:.45});
   tube.querySelector('img').decode().then(() => { if (!currentScan) observer.observe(tube); }).catch(() => {});
 }
