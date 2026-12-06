@@ -424,6 +424,30 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
   .btn { padding: 11px 16px; font-size: 0.92rem; min-height: 44px; }
   .now-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
+
+.tube{margin:0;position:relative;min-width:0}
+.tube img{display:block;width:100%;height:auto;mask-image:linear-gradient(to right,transparent,#000 15%),linear-gradient(to top,transparent,#000 13%);mask-composite:intersect}
+.scan-light{pointer-events:none;position:absolute;left:63.5%;width:23.5%;top:38%;height:17%;opacity:0}
+.scan-light::before{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,#ed6552 8%,#ffe4bd 50%,#ed6552 92%,transparent);box-shadow:0 0 4px #e94d4680}
+@keyframes scan-once{0%{opacity:0;transform:translateY(0)}15%,80%{opacity:1}100%{opacity:0;transform:translateY(100%)}}
+@media(prefers-reduced-motion:no-preference){.tube.scanning .scan-light{animation:scan-once 950ms ease-in-out .55s both}}
+@media(min-width:821px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,4vw,60px)}}
+
+
+button.tube { display:block; appearance:none; width:100%; padding:0; border:0; border-radius:0; background:transparent; cursor:pointer; touch-action:manipulation; }
+button.tube:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
+.tube .scan-light { left:63.32%; width:22.61%; top:37.57%; height:18.39%; }
+.tube .scan-light::before { position:absolute; top:-1px; left:0; right:0; height:2px; background:#ff5149; box-shadow:0 0 4px 1px #ff332880; }
+
+
+.tube-study{min-width:0;margin:0}
+.tube-result{width:max-content;margin:9px auto 0;transform:none;font:500 clamp(12px,1.1vw,14px)/1.5 var(--font-mono);color:var(--muted);opacity:0;transition:none}
+.revealed .tube-result{opacity:1}
+@media(max-width:820px){.tube-study{margin-left:calc(-1 * max(20px,env(safe-area-inset-left,0px)))}.tube-study .tube img{mask-image:linear-gradient(to top,transparent,#000 13%)}}
+@media(prefers-reduced-motion:reduce){.tube-result{opacity:1;transition:none}}
+
+.tube-result a{display:inline-flex;gap:.5ch;align-items:center;min-height:44px;color:inherit;text-decoration:none}.tube-result a:hover,.tube-result a:focus-visible{color:var(--ink);text-decoration:underline}.tube-result .down{visibility:hidden}.tube-study.ready .down{visibility:visible}.tube-study:not(.revealed) .tube-result{visibility:hidden}.typed{display:inline-block}@media(prefers-reduced-motion:reduce){.tube-study .tube-result,.tube-study .down{visibility:visible!important}}#work{scroll-margin-top:70px}
+.tube-result a{gap:7px}.tube-result .down{display:inline-block;flex:none}
 </style>
 <style>body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
@@ -455,36 +479,7 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
         </div>
       </div>
 
-      <div class="portrait-stack">
-      <aside class="specimen" aria-label="About Franz, written as a specimen label">
-                <div class="strip"><b>ACC# FE-2026-001</b><span class="spec-status" data-done="FINAL">STAT</span></div>
-        <dl>
-          <dt>Name</dt><dd>Escuzar, Franz</dd>
-          <dt>Cred.</dt><dd>MLS(ASCP<sup>i</sup>)</dd>
-          <dt>Source</dt><dd>New Orleans, LA</dd>
-          <dt>Tests</dt><dd>Microbiology, web dev, campus maps</dd>
-          <dt>Off bench</dt><dd>Motorcycles, cycling, boxing, guitar</dd>
-          <dt>Result</dt><dd>2 projects live</dd>
-        </dl>
-        <div class="spec-foot">
-          <div class="barcode qr" id="barcode"><svg class="qr-code" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><rect width="29" height="29" fill="#fff"/><path fill="#111" d="M2 2h7v1h-7zM10 2h2v1h-2zM13 2h2v1h-2zM20 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h2v1h-2zM14 4h2v1h-2zM17 4h1v1h-1zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM20 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h2v1h-2zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM13 7h2v1h-2zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h7v1h-7zM11 9h1v1h-1zM14 9h2v1h-2zM17 9h1v1h-1zM2 10h1v1h-1zM5 10h7v1h-7zM13 10h2v1h-2zM16 10h4v1h-4zM22 10h1v1h-1zM24 10h3v1h-3zM2 11h1v1h-1zM6 11h2v1h-2zM10 11h1v1h-1zM12 11h3v1h-3zM17 11h1v1h-1zM19 11h1v1h-1zM21 11h5v1h-5zM2 12h4v1h-4zM7 12h3v1h-3zM12 12h1v1h-1zM14 12h7v1h-7zM23 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM6 13h2v1h-2zM9 13h3v1h-3zM17 13h3v1h-3zM21 13h1v1h-1zM23 13h4v1h-4zM3 14h6v1h-6zM10 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM16 14h2v1h-2zM20 14h2v1h-2zM26 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM9 15h1v1h-1zM16 15h3v1h-3zM22 15h1v1h-1zM25 15h1v1h-1zM2 16h3v1h-3zM6 16h3v1h-3zM10 16h5v1h-5zM16 16h2v1h-2zM20 16h1v1h-1zM22 16h5v1h-5zM2 17h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM19 17h3v1h-3zM23 17h2v1h-2zM26 17h1v1h-1zM2 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM14 18h2v1h-2zM17 18h6v1h-6zM24 18h2v1h-2zM10 19h1v1h-1zM13 19h2v1h-2zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h2v1h-2zM2 20h7v1h-7zM10 20h1v1h-1zM12 20h3v1h-3zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h2v1h-2zM14 21h2v1h-2zM17 21h2v1h-2zM22 21h1v1h-1zM26 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM10 22h3v1h-3zM14 22h1v1h-1zM16 22h7v1h-7zM2 23h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM14 23h3v1h-3zM19 23h2v1h-2zM25 23h2v1h-2zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM12 24h2v1h-2zM15 24h1v1h-1zM17 24h3v1h-3zM22 24h5v1h-5zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM16 25h2v1h-2zM21 25h2v1h-2zM24 25h3v1h-3zM2 26h7v1h-7zM10 26h2v1h-2zM14 26h1v1h-1zM18 26h2v1h-2zM23 26h1v1h-1zM26 26h1v1h-1z"/></svg></div>
-        </div>
-      </aside>
-        <svg class="scanner" viewBox="0 0 300 260" aria-hidden="true">
-          <path class="sc-body" d="M116 74h46l34 130h-48z"/>
-          <path class="sc-trig" d="M98 78h16l6 28c-12 3-20-9-22-28z"/>
-          <rect class="sc-body" x="14" y="26" width="172" height="56" rx="24"/>
-          <rect class="sc-top" x="36" y="32" width="122" height="8" rx="4"/>
-          <rect class="sc-bezel" x="4" y="32" width="22" height="44" rx="7"/>
-          <rect class="sc-win" x="8" y="38" width="11" height="32" rx="4"/>
-          <circle class="sc-led" cx="160" cy="58" r="4.5"/>
-          <path class="sc-sleeve" d="M150 226L284 184L300 260H166Z"/>
-          <path class="sc-hand" d="M212 86C184 77 146 77 122 82Q94 94 124 108Q100 120 130 134Q108 146 136 158Q116 170 142 182L150 200L164 236L292 196L286 170C280 136 254 100 212 86Z"/>
-          <path class="sc-crease" d="M124 108c8 1 15-1 20-4M130 134c8 1 15-1 20-4M136 158c8 1 15-1 20-4M142 182c7 1 13-1 18-4"/>
-          <path class="sc-crease" d="M250 182c10-3 22-8 34-14"/>
-          <path class="sc-thumb" d="M226 120C208 98 178 86 152 85C138 87 138 101 152 103C176 104 196 116 210 134Z"/>
-        </svg>
-      </div>
+      <figure class="tube-study"><button class="tube" type="button" aria-label="Scan the barcode on Franz Escuzar’s specimen tube, MLS(ASCPi), New Orleans, LA."><img src="img/franz-specimen.webp" width="1400" height="511" alt="Franz Escuzar, MLS(ASCPi), New Orleans, LA, printed on a specimen tube held in a blue-gloved hand."><span class="scan-light" aria-hidden="true"></span></button><figcaption class="tube-result"><a href="#work" aria-label="2 projects live. View projects."><span class="typed">2 projects live</span> <span class="down" aria-hidden="true">↓</span></a></figcaption></figure>
     </div>
   </div>
 
@@ -913,26 +908,50 @@ footer .wrap { display: flex; align-items: center; justify-content: space-betwee
 
 <script>
 (function () {
-  // Specimen lookup: after the scanner beeps on the QR code, the values fill in one by one.
-  var spec = document.querySelector('.portrait-stack .specimen');
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!spec || still) return;
-  document.documentElement.classList.add('js-scan');
-  var dds = spec.querySelectorAll('dd'), st = spec.querySelector('.spec-status');
-  // Line the scanner's window up with the QR code on the label.
-  var sc = document.querySelector('.portrait-stack .scanner'), qr = spec.querySelector('.qr-code');
-  function aim() {
-    if (!sc || !qr) return;
-    var box = sc.parentNode.getBoundingClientRect(), q = qr.getBoundingClientRect(), k = sc.getBoundingClientRect().width / 300;
-    sc.style.left = (q.right - box.left + 4) + 'px';
-    sc.style.top = (q.top + q.height / 2 - box.top - 54 * k) + 'px';
-  }
-  aim(); setTimeout(aim, 1250); window.addEventListener('resize', aim);
-  // Timeline, like a real result: received, then in process, values verified one at a time, then final.
-  st.textContent = 'PENDING';
-  setTimeout(function () { st.textContent = 'IN PROCESS'; st.classList.add('working'); }, 2600);
-  dds.forEach(function (d, i) { setTimeout(function () { d.classList.add('in'); }, 3300 + i * 750); });
-  setTimeout(function () { st.classList.remove('working'); st.textContent = st.dataset.done; spec.classList.add('resulted'); }, 3300 + dds.length * 750 + 600);
+  const tube = document.querySelector('button.tube');
+const beam = tube.querySelector('.scan-light');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const result = document.querySelector('.typed');
+const arrow = document.querySelector('.tube-result .down');
+let seen = reducedMotion.matches || !('IntersectionObserver' in window);
+let nudge;
+let typing;
+let currentScan;
+let observer;
+function scan() {
+  observer?.disconnect();
+  currentScan?.cancel();
+  typing?.cancel();
+  nudge?.cancel();
+  if (seen) tube.parentElement.classList.add('ready','revealed');
+  const frames = reducedMotion.matches
+    ? [{opacity:1,transform:'translateY(50%)'}, {opacity:1,transform:'translateY(50%)'}]
+    : [{opacity:1,transform:'translateY(0)'}, {opacity:1,transform:'translateY(100%)',offset:.88}, {opacity:0,transform:'translateY(100%)'}];
+  currentScan = beam.animate(frames, {duration:reducedMotion.matches ? 220 : 980,easing:'ease-in-out'});
+  currentScan.onfinish = () => {
+    tube.parentElement.classList.add('revealed');
+    if (seen) {
+      if (!reducedMotion.matches) nudge = arrow.animate([{transform:'translateY(0)'},{transform:'translateY(4px)',offset:.46},{transform:'translateY(0)'}],{duration:420,iterations:3,easing:'ease-in-out'});
+      return;
+    }
+    seen = true;
+    if (reducedMotion.matches) { tube.parentElement.classList.add('ready'); return; }
+    const count = result.textContent.length;
+    typing = result.animate(
+      [{clipPath:'inset(0 100% 0 0)'}, {clipPath:'inset(0 0% 0 0)'}],
+      {duration:count*115, easing:'steps('+count+', end)'}
+    );
+    typing.onfinish = () => tube.parentElement.classList.add('ready');
+  };
+}
+tube.addEventListener('click', scan);
+if (!('IntersectionObserver' in window)) tube.parentElement.classList.add('revealed','ready');
+if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+  observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting) && !currentScan) scan();
+  }, {threshold:.45});
+  tube.querySelector('img').decode().then(() => { if (!currentScan) observer.observe(tube); }).catch(() => {});
+}
 })();
 </script>
 <script>
