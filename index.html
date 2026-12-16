@@ -32,9 +32,6 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
-// Always open at the top, like a normal page. Drop any #section left in the URL.
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 </script>
 <script type="application/ld+json">
 {
@@ -457,8 +454,55 @@ button.tube:focus-visible { outline:2px solid var(--accent); outline-offset:5px;
 @media(max-width:820px){.hero .wrap{grid-template-areas:"label" "h1" "tube" "lede" "cta";grid-template-rows:none;row-gap:0}.tube-study{margin-top:22px;margin-bottom:2px}.tube-study .tube-result{display:none}}
 </style>
 <style>body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<style>
+#intake{position:fixed;inset:0;z-index:99999;background:#0b0b0b;overflow:hidden;cursor:pointer;touch-action:pan-y}
+#intake[hidden]{display:none}
+#rig{position:absolute;width:min(600px,94vw,89vh);width:min(600px,94vw,89svh);aspect-ratio:1400/511;left:50%;top:50%;transform:translate(-50%,-50%)}
+#rig .tube{width:100%;position:absolute;inset:0}
+#rig .tube img{mask-image:linear-gradient(90deg,transparent,#000 16%),linear-gradient(0deg,transparent,#000 14%);mask-composite:intersect}
+
+
+
+body{
+ background-image:radial-gradient(circle at 50% 50%,rgba(145,164,161,.075) .75px,transparent 1.1px);
+ background-size:22px 22px;background-position:center top
+}
+body{background-attachment:fixed}
+
+#intake::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(145,164,161,.075) .75px,transparent 1.1px) center top/22px 22px;transition:opacity .65s}
+#intake.opening::before{opacity:0}
+@media(max-width:620px){#intake::before{background-size:18px 18px}}
+#carrier{opacity:0;position:absolute;inset:0}
+#back,#sleeve{position:absolute;left:24%;width:82%;top:-42%;height:184%;transform-origin:6% 50%}
+#back{clip-path:polygon(2% 3%,97% 2%,98% 97%,2% 96%);background:linear-gradient(148deg,#353a40aa,#171a1c99 37%,#4b535966 62%,#1a1d20aa)}
+#rig .tube{filter:drop-shadow(2px 9px 7px #0008)}
+#sleeve{overflow:visible}
+@media(max-width:620px){body{background-size:18px 18px}}
+
+</style>
 </head>
 <body>
+<div id="intake" hidden aria-hidden="true"><div id="rig">
+<div id="carrier"><div id="back"></div><svg id="sleeve" viewBox="0 0 480 400" preserveAspectRatio="none">
+<defs>
+<linearGradient id="poly" x2=".27" y2="1">
+<stop stop-color="#f0faff" stop-opacity=".34"/><stop offset=".08" stop-color="#8396ad" stop-opacity=".15"/><stop offset=".29" stop-color="#dae8fa" stop-opacity=".28"/><stop offset=".34" stop-color="#fff" stop-opacity=".13"/><stop offset=".62" stop-color="#9bb4cf" stop-opacity=".15"/><stop offset=".81" stop-color="#cadcef" stop-opacity=".24"/><stop offset=".97" stop-color="#899eb2" stop-opacity=".08"/><stop offset="1" stop-color="white" stop-opacity=".32"/>
+</linearGradient>
+<linearGradient id="fold"><stop stop-color="white" stop-opacity="0"/><stop offset=".54" stop-color="white" stop-opacity=".38"/><stop offset=".6" stop-color="#17212d" stop-opacity=".2"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<filter id="wrinkle"><feTurbulence baseFrequency=".012 .018" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs>
+<path fill="#07090b" opacity=".48" d="M18 14Q-3 200 18 386Q67 200 18 14"/>
+<path fill="none" stroke="#ddeaf9" opacity=".42" stroke-width="2" d="M18 14Q-3 200 18 386"/>
+<g filter="url(#wrinkle)" stroke="#c9deec" stroke-opacity=".47">
+<path fill="url(#poly)" d="M12 13L467 10 470 390 13 386Q36 202 12 13Z"/>
+<path fill="none" stroke-width="4" d="M20 21H458V380H20M36 15Q57 200 36 385M42 15Q64 200 42 385"/>
+<path stroke="#ea6848" stroke-width="3" fill="none" d="M30 14Q51 200 30 385"/>
+<g fill="url(#fold)" stroke="none"><path d="M43 30L178 22 331 279Z M467 26L325 243 428 18Z M115 381L264 225 201 384Z M463 382L324 238 392 382Z M52 78L77 332 136 275Z"/></g>
+<path d="M70 36L236 181 165 123M445 39L369 167 417 100M431 368L283 281M56 364L208 284" fill="none" stroke-opacity=".29"/>
+</g>
+<g transform="translate(296 177) rotate(-90)" fill="#de663d" opacity=".94"><rect x="-90" y="-53" width="180" height="104" rx="3"/><text text-anchor="middle" y="12" font-size="76" fill="#171619" font-family="Segoe UI Symbol,sans-serif">☣</text><text text-anchor="middle" y="40" font-family="Arial" font-size="19" font-weight="900" letter-spacing="2" fill="#171619">BIOHAZARD</text></g>
+</svg></div></div></div>
+
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
@@ -544,11 +588,11 @@ button.tube:focus-visible { outline:2px solid var(--accent); outline-offset:5px;
         </article>
       </div>
       <div class="numbers">
-        <p class="label">Learn Microbes · Nov 4 to Dec 1, 2026</p>
+        <p class="label">Learn Microbes · Nov 17 to Dec 14, 2026</p>
         <dl>
-          <div><dd data-count="1410">1,410</dd><dt>people used it</dt></div>
-          <div><dd data-count="10121">10,121</dd><dt>interactions</dt></div>
-          <div><dd data-count="566">566</dd><dt>cities</dt></div>
+          <div><dd data-count="1844">1,844</dd><dt>active users</dt></div>
+          <div><dd data-count="12342">12,342</dd><dt>events</dt></div>
+          <div><dd data-count="704">704</dd><dt>cities</dt></div>
         </dl>
         <figure class="trend" data-values="16,37,14,9,19,22,38,55,27,57,46,39,51,37,50,73,77,59,81,88,59,213,82,58,49,55,60,51" data-start="2026-11-04">
           <div class="trend-plot">
@@ -565,11 +609,11 @@ button.tube:focus-visible { outline:2px solid var(--accent); outline-offset:5px;
             <span class="trend-peak" style="left:77.78%;top:13.87%"><i></i><b>Nov 25 · 213</b></span>
             <span class="trend-hover" aria-hidden="true"><i></i><b></b></span>
           </div>
-          <figcaption><span>Nov 4</span><span>Visitors per day</span><span>Dec 1</span></figcaption>
+          <figcaption><span>Nov 4</span><span>Earlier period · visitors per day</span><span>Dec 1</span></figcaption>
         </figure>
         <div class="places">
           <p class="places-label">Top cities</p>
-          <ul class="places-list"><li><img src="img/flags/sg.svg" alt="Singapore" width="20" height="15" loading="lazy">Singapore<span>390</span></li><li><img src="img/flags/us.svg" alt="United States" width="20" height="15" loading="lazy">The Dalles<span>23</span></li><li><img src="img/flags/us.svg" alt="United States" width="20" height="15" loading="lazy">New York<span>15</span></li><li><img src="img/flags/us.svg" alt="United States" width="20" height="15" loading="lazy">Ashburn<span>11</span></li><li><img src="img/flags/us.svg" alt="United States" width="20" height="15" loading="lazy">Houston<span>9</span></li><li><img src="img/flags/ph.svg" alt="Philippines" width="20" height="15" loading="lazy">Manila<span>9</span></li><li><img src="img/flags/ph.svg" alt="Philippines" width="20" height="15" loading="lazy">Davao City<span>8</span></li><li><img src="img/flags/pk.svg" alt="Pakistan" width="20" height="15" loading="lazy">Lahore<span>8</span></li><li><img src="img/flags/cn.svg" alt="China" width="20" height="15" loading="lazy">Beijing<span>7</span></li><li><img src="img/flags/us.svg" alt="United States" width="20" height="15" loading="lazy">Chicago<span>7</span></li></ul>
+          <ul class="places-list"><li>Singapore<span>633</span></li><li>The Dalles<span>25</span></li><li>New York<span>16</span></li><li>Tallinn<span>16</span></li><li>Dakar<span>15</span></li><li>Houston<span>14</span></li><li>Shenzhen<span>13</span></li><li>Chicago<span>12</span></li><li>Cebu City<span>9</span></li></ul>
         </div>
       </div>
     </div>
@@ -925,7 +969,35 @@ let nudge;
 let typing;
 let currentScan;
 let observer;
+let audio;
+function enableSound(){
+ try{
+   const Context=window.AudioContext||window.webkitAudioContext;
+   if(!Context)return;
+   audio ||= new Context();
+   if(audio.state==='suspended')audio.resume().catch(()=>{});
+ }catch{}
+}
+function beep(){
+ if(audio?.state!=='running')return;
+ try{
+  const t=audio.currentTime;
+  const env=audio.createGain();
+  env.gain.setValueAtTime(0,t);
+  env.gain.linearRampToValueAtTime(.075,t+.003);
+  env.gain.setValueAtTime(.069,t+.074);
+  env.gain.exponentialRampToValueAtTime(.0001,t+.108);
+  env.connect(audio.destination);
+  const tone=audio.createOscillator();
+  tone.setPeriodicWave(audio.createPeriodicWave(new Float32Array(5),new Float32Array([0,1,.15,.08,.025])));
+  tone.frequency.value=2550;
+  tone.connect(env);
+  tone.onended=()=>{tone.disconnect();env.disconnect()};
+  tone.start(t);tone.stop(t+.11);
+ }catch{}
+}
 function scan() {
+  enableSound();
   observer?.disconnect();
   currentScan?.cancel();
   typing?.cancel();
@@ -936,6 +1008,7 @@ function scan() {
     : [{opacity:1,transform:'translateY(0)'}, {opacity:1,transform:'translateY(100%)',offset:.88}, {opacity:0,transform:'translateY(100%)'}];
   currentScan = beam.animate(frames, {duration:reducedMotion.matches ? 220 : 980,easing:'ease-in-out'});
   currentScan.onfinish = () => {
+    beep();
     tube.parentElement.classList.add('revealed');
     if (seen) {
       if (!reducedMotion.matches) nudge = arrow.animate([{transform:'translateY(0)'},{transform:'translateY(4px)',offset:.46},{transform:'translateY(0)'}],{duration:420,iterations:3,easing:'ease-in-out'});
@@ -952,14 +1025,77 @@ function scan() {
   };
 }
 tube.addEventListener('click', scan);
-if (!('IntersectionObserver' in window)) tube.parentElement.classList.add('revealed','ready');
-if (!reducedMotion.matches && 'IntersectionObserver' in window) {
-  observer = new IntersectionObserver(entries => {
-    // Wait a beat after the tube shows so the scan isn't over before anyone looks
-    if (entries.some(entry => entry.isIntersecting) && !currentScan) { observer.disconnect(); setTimeout(() => { if (!currentScan) scan(); }, 1200); }
-  }, {threshold:.45});
-  tube.querySelector('img').decode().then(() => { if (!currentScan) observer.observe(tube); }).catch(() => {});
+const overlay=document.querySelector('#intake'),rig=overlay.querySelector('#rig');
+const replay=location.protocol==='file:' || new URLSearchParams(location.search).has('replay');
+let played=false;
+try{played=sessionStorage.getItem('intake-v4')==='1'}catch{}
+function ready(){seen=true;tube.parentElement.classList.add('ready','revealed')}
+if(reducedMotion.matches || location.hash || (played&&!replay) || !tube.animate){ready();return}
+const copy=document.createElement('div');
+copy.className='tube';copy.innerHTML=tube.innerHTML;const carrier=rig.querySelector('#carrier'),bag=rig.querySelector('#sleeve'),back=rig.querySelector('#back');
+carrier.insertBefore(copy,bag);
+overlay.hidden=false;
+const controller=new AbortController();
+function finish(skip=true){
+ if(overlay.hidden)return;
+ controller.abort();overlay.hidden=true;
+ try{sessionStorage.setItem('intake-v4','1')}catch{}
+ if(skip)ready();
+ else{
+   tube.parentElement.classList.add('revealed');
+   seen=true;
+   typing=result.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:result.textContent.length*115,easing:'steps('+result.textContent.length+')'});
+   typing.onfinish=ready;
+ }
 }
+for(const name of ['click','wheel','touchmove','keydown','scroll'])window.addEventListener(name,()=>finish(),{signal:controller.signal,passive:true});
+const initialWidth=innerWidth;
+window.addEventListener('resize',()=>{if(Math.abs(innerWidth-initialWidth)>32)finish()},{signal:controller.signal});
+const limit=setTimeout(()=>finish(),8500);
+controller.signal.addEventListener('abort',()=>clearTimeout(limit));
+async function enter(){
+ await copy.querySelector('img').decode();
+ if(overlay.hidden)return;
+ const play=(el,k,d,delay=0,easing='cubic-bezier(.32,0,.16,1)')=>el.animate(k,{duration:d,delay,easing,fill:'both'}).finished;
+ const poses=a=>a.map(transform=>({transform}));
+
+ // Both faces stay registered while the tube travels along the open seam.
+ const travel=1650,linear='linear';
+ const motion=(el,keys)=>play(el,keys.map(([offset,transform,opacity=1])=>({offset,transform,opacity})),travel,0,linear);
+ const bagKeys=[
+ [0,'translateX(0%)'],[.21,'translateX(0%)'],
+ [.31,'translateX(-1%) skewY(-1.5deg)'],[.42,'translateX(4%)'],
+ [.58,'translateX(31%)'],[.73,'translateX(65%)'],
+ [.80,'translateX(76%) rotate(3deg)'],[.90,'translate(90%,10%) rotate(9deg)',.7],
+ [1,'translate(107%,20%) rotate(17deg)',0]];
+ const angle=innerHeight<innerWidth*.58?39:64;
+ const start='rotate('+angle+'deg) scale(.76)';
+ await Promise.all([
+ motion(carrier,[[0,start,0],[.12,start],[.8,start],[1,start]]),
+ motion(copy,[[0,'translateX(0%)'],[.21,'translateX(0%)'],[.31,'translateX(-3%)'],[.42,'translateX(-8%)'],[.58,'translateX(-17%)'],[.73,'translateX(-24%)'],[.8,'translateX(-25%)'],[1,'translateX(-25%)']]),
+ motion(back,bagKeys),motion(bag,bagKeys)
+ ]);
+ if(overlay.hidden)return;
+ await Promise.all([
+ play(carrier,poses([start,'rotate(0deg) scale(1)']),1180,0,'cubic-bezier(.42,0,.32,1)'),
+ play(copy,poses(['translateX(-25%)','translateX(0%)']),1180,0,'cubic-bezier(.42,0,.32,1)')
+ ]);
+ if(overlay.hidden)return;
+ await play(copy.querySelector('.scan-light'),[{opacity:0,transform:'translateY(0)'},{opacity:1,offset:.09},{opacity:1,transform:'translateY(100%)',offset:.91},{opacity:0,transform:'translateY(100%)'}],760,0,'ease-in-out');
+ if(overlay.hidden)return;
+ beep();
+ await new Promise(resolve=>setTimeout(resolve,180));
+ if(overlay.hidden)return;
+ const a=copy.getBoundingClientRect(),b=tube.getBoundingClientRect();
+ overlay.classList.add('opening');
+ play(overlay,[{backgroundColor:'#0b0b0b'},{backgroundColor:'transparent'}],650);
+ tube.style.visibility='hidden';
+ controller.signal.addEventListener('abort',()=>tube.style.removeProperty('visibility'));
+ await play(rig,poses(['translate(-50%,-50%)','translate(-50%,-50%) translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale('+b.width/a.width+')']),650);
+ finish(false);
+}
+enableSound();
+enter().catch(()=>finish());
 })();
 </script>
 <script>
