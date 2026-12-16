@@ -455,7 +455,7 @@ button.tube:focus-visible { outline:2px solid var(--accent); outline-offset:5px;
 </style>
 <style>body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <style>
-#intake{position:fixed;inset:0;z-index:99999;background:#0b0b0b;overflow:hidden;cursor:pointer;touch-action:pan-y}
+#intake{position:fixed;inset:0;z-index:99999;overflow:hidden;cursor:pointer;touch-action:pan-y}
 #intake[hidden]{display:none}
 #rig{position:absolute;width:min(600px,94vw,89vh);width:min(600px,94vw,89svh);aspect-ratio:1400/511;left:50%;top:50%;transform:translate(-50%,-50%)}
 #rig .tube{width:100%;position:absolute;inset:0}
@@ -463,13 +463,14 @@ button.tube:focus-visible { outline:2px solid var(--accent); outline-offset:5px;
 
 
 
-body{
+body,#intake::before{
+ background-color:var(--bg);
  background-image:radial-gradient(circle at 50% 50%,rgba(145,164,161,.075) .75px,transparent 1.1px);
  background-size:22px 22px;background-position:center top
 }
 body{background-attachment:fixed}
 
-#intake::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(145,164,161,.075) .75px,transparent 1.1px) center top/22px 22px;transition:opacity .65s}
+#intake::before{content:"";position:absolute;inset:0;transition:opacity .65s cubic-bezier(.32,0,.16,1)}
 #intake.opening::before{opacity:0}
 @media(max-width:620px){#intake::before{background-size:18px 18px}}
 #carrier{opacity:0;position:absolute;inset:0}
@@ -1088,7 +1089,6 @@ async function enter(){
  if(overlay.hidden)return;
  const a=copy.getBoundingClientRect(),b=tube.getBoundingClientRect();
  overlay.classList.add('opening');
- play(overlay,[{backgroundColor:'#0b0b0b'},{backgroundColor:'transparent'}],650);
  tube.style.visibility='hidden';
  controller.signal.addEventListener('abort',()=>tube.style.removeProperty('visibility'));
  await play(rig,poses(['translate(-50%,-50%)','translate(-50%,-50%) translate('+(b.left+b.width/2-a.left-a.width/2)+'px,'+(b.top+b.height/2-a.top-a.height/2)+'px) scale('+b.width/a.width+')']),650);
