@@ -53,6 +53,7 @@
   ]
 }
 </script>
+<link rel="preload" as="image" href="img/franz-specimen.webp" type="image/webp" fetchpriority="high">
 <link rel="canonical" href="https://franzescuzar.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -524,9 +525,9 @@ body{background-attachment:fixed}
       <div class="projects">
         <article class="project">
           <div class="art photo-art">
-            <div class="clip"><video class="demo" muted loop playsinline preload="none" poster="media/learnmicrobes-poster.jpg" width="960" height="720" aria-label="Screen recording of Learn Microbes: a visitor opens the Visual Atlas, picks Parasitology and looks at Babesia blood smear photos, then picks Mycology and looks at Aspergillus">
-              <source src="media/learnmicrobes.webm" type="video/webm">
-              <source src="media/learnmicrobes.mp4" type="video/mp4">
+            <div class="clip"><video class="demo" muted loop playsinline preload="none" poster="media/learnmicrobes-poster.jpg?v=2" width="1200" height="900" aria-label="Screen recording of Learn Microbes: a visitor browses the Visual Atlas, looks at the Lab Run animated series, then opens a clinical case about fever after a trip to West Africa">
+              <source src="media/learnmicrobes.webm?v=2" type="video/webm">
+              <source src="media/learnmicrobes.mp4?v=2" type="video/mp4">
             </video></div>
           </div>
           <div class="body">
@@ -540,6 +541,7 @@ body{background-attachment:fixed}
               <li>Visual resources</li>
               <li>Quizzes</li>
               <li>Clinical case simulations</li>
+              <li>Animated lab stories</li>
             </ul>
             <a class="visit" href="https://learnmicrobes.com" target="_blank" rel="noopener">Visit learnmicrobes.com <span aria-hidden="true">↗</span></a>
           </div>
@@ -962,7 +964,9 @@ window.addEventListener('resize',()=>{if(Math.abs(innerWidth-initialWidth)>32)fi
 const limit=setTimeout(()=>finish(),8500);
 controller.signal.addEventListener('abort',()=>clearTimeout(limit));
 async function enter(){
- await copy.querySelector('img').decode();
+ // On a slow connection, show the page instead of a blank screen.
+ const loaded=await Promise.race([copy.querySelector('img').decode().then(()=>true),new Promise(resolve=>setTimeout(resolve,1200))]);
+ if(!loaded){finish();return}
  if(overlay.hidden)return;
  const play=(el,k,d,delay=0,easing='cubic-bezier(.32,0,.16,1)')=>el.animate(k,{duration:d,delay,easing,fill:'both'}).finished;
  const poses=a=>a.map(transform=>({transform}));
